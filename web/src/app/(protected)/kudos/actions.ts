@@ -14,9 +14,13 @@ import {
 } from "@/lib/kudo-form";
 import { prepareKudoBody } from "@/lib/kudos";
 import { isKudoId, parseBoardFilters } from "@/lib/kudos-board";
+import type { SpotlightData } from "@/lib/spotlight-layout";
 import {
   getFeedPage,
+  getKudo,
   getProfilePreview,
+  getSpotlight,
+  type BoardKudo,
   type FeedPage,
   type ProfilePreview,
 } from "@/server/kudos";
@@ -249,4 +253,12 @@ export async function profilePreviewAction(
   id: unknown,
 ): Promise<ProfilePreview | null> {
   return typeof id === "string" ? getProfilePreview(id) : null;
+}
+
+export async function loadKudoAction(id: unknown): Promise<BoardKudo | null> {
+  return typeof id === "string" ? getKudo(id) : null;
+}
+
+export async function spotlightAction(): Promise<SpotlightData> {
+  return getSpotlight();
 }

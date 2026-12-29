@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 
 type HoverCardProps = {
   children: ReactNode;
@@ -8,6 +15,7 @@ type HoverCardProps = {
   /** Names a card that holds controls; without it the card is a plain tooltip. */
   label?: string;
   className?: string;
+  style?: CSSProperties;
   panelClassName?: string;
 };
 
@@ -21,6 +29,7 @@ export function HoverCard({
   content,
   label,
   className = "",
+  style,
   panelClassName = "",
 }: HoverCardProps) {
   const id = useId();
@@ -89,6 +98,7 @@ export function HoverCard({
     <span
       ref={anchor}
       className={`inline-flex ${className}`}
+      style={style}
       aria-describedby={place && !label ? id : undefined}
       onPointerEnter={(event) => {
         if (event.pointerType !== "touch") {

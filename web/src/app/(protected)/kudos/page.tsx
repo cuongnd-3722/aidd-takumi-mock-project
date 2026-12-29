@@ -5,15 +5,16 @@ import { BoardHero } from "@/components/kudos/board/board-hero";
 import { BoardProvider } from "@/components/kudos/board/board-provider";
 import { BoardSidebar } from "@/components/kudos/board/board-sidebar";
 import { HighlightCarousel } from "@/components/kudos/board/highlight-carousel";
+import { SpotlightBoard } from "@/components/kudos/spotlight/spotlight-board";
 import { KudoFeed } from "@/components/kudos/board/kudo-feed";
-import { formatCount, parseBoardFilters } from "@/lib/kudos-board";
+import { parseBoardFilters } from "@/lib/kudos-board";
 import { getHashtags } from "@/server/content";
 import {
   getActiveCampaign,
   getDepartments,
   getFeedPage,
   getHighlights,
-  getKudosTotal,
+  getSpotlight,
   getStats,
 } from "@/server/kudos";
 import { getCurrentProfile } from "@/server/session";
@@ -55,17 +56,25 @@ function SectionHeading({
 export default async function KudosBoardPage({ searchParams }: PageProps) {
   const filters = parseBoardFilters(await searchParams);
   const me = await getCurrentProfile();
-  const [t, hashtags, departments, highlights, feed, total, stats, campaign] =
-    await Promise.all([
-      getTranslations("kudos.board"),
-      getHashtags(),
-      getDepartments(),
-      getHighlights(filters),
-      getFeedPage(filters, null),
-      getKudosTotal(),
-      getStats(me.id),
-      getActiveCampaign(),
-    ]);
+  const [
+    t,
+    hashtags,
+    departments,
+    highlights,
+    feed,
+    spotlight,
+    stats,
+    campaign,
+  ] = await Promise.all([
+    getTranslations("kudos.board"),
+    getHashtags(),
+    getDepartments(),
+    getHighlights(filters),
+    getFeedPage(filters, null),
+    getSpotlight(),
+    getStats(me.id),
+    getActiveCampaign(),
+  ]);
   const filterKey = `${filters.hashtagId}-${filters.departmentId}`;
 
   return (
@@ -120,11 +129,7 @@ export default async function KudosBoardPage({ searchParams }: PageProps) {
             eyebrow={t("eyebrow")}
             title={t("spotlight")}
           />
-          <div className="flex min-h-[240px] items-center justify-center rounded-[47px] border border-gold-line bg-panel px-6 py-10">
-            <p className="text-4xl leading-[44px] font-bold">
-              {t("total", { count: formatCount(total) })}
-            </p>
-          </div>
+          <SpotlightBoard initial={spotlight} />
         </section>
         <section
           aria-labelledby="all-title"

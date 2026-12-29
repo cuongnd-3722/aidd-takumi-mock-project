@@ -239,6 +239,20 @@
         "sent": "Số Kudos đã gửi:",
         "send": "Gửi KUDO",
         "loading": "Đang tải…"
+      },
+      "spot": {
+        "search": "Tìm kiếm",
+        "cloud": "Bảng tên Sunner nhận Kudos",
+        "noMatch": "Không tìm thấy Sunner nào",
+        "panZoom": "Pan/Zoom",
+        "zoomIn": "Phóng to",
+        "zoomOut": "Thu nhỏ",
+        "reset": "Đặt lại",
+        "received": "đã nhận được một Kudos mới",
+        "ticker": "Kudos mới nhất",
+        "openFailed": "Không mở được Kudos này.",
+        "skip": "Bỏ qua danh sách tên",
+        "matches": "{count} kết quả"
       }
     }
   }

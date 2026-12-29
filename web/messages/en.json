@@ -239,6 +239,20 @@
         "sent": "Kudos sent:",
         "send": "Send KUDO",
         "loading": "Loading…"
+      },
+      "spot": {
+        "search": "Search",
+        "cloud": "Names of Sunners who received Kudos",
+        "noMatch": "No Sunner found",
+        "panZoom": "Pan/Zoom",
+        "zoomIn": "Zoom in",
+        "zoomOut": "Zoom out",
+        "reset": "Reset",
+        "received": "has received a new Kudos",
+        "ticker": "Latest Kudos",
+        "openFailed": "Could not open this Kudos.",
+        "skip": "Skip the list of names",
+        "matches": "{count} results"
       }
     }
   }

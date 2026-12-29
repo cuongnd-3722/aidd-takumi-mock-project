@@ -13,7 +13,10 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { toggleHeartAction } from "@/app/(protected)/kudos/actions";
+import {
+  loadKudoAction,
+  toggleHeartAction,
+} from "@/app/(protected)/kudos/actions";
 import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/hooks/use-toast";
 import { kudoIdFromPath, toggledHeart } from "@/lib/kudos-board";
@@ -28,6 +31,7 @@ type Board = {
   heartOf(kudo: BoardKudo): Heart;
   toggleHeart(kudo: BoardKudo): void;
   openKudo(kudo: BoardKudo): void;
+  openKudoById(id: string): void;
   closeKudo(): void;
   copyLink(id: string): void;
   viewImage(picture: Picture): void;
@@ -106,6 +110,28 @@ export function BoardProvider({
     window.history.pushState(null, "", `/kudos/${kudo.id}`);
   }, []);
 
+  const opening = useRef(false);
+  const openKudoById = useCallback(
+    (id: string) => {
+      if (opening.current) {
+        return;
+      }
+      opening.current = true;
+      const from = window.location.pathname;
+      loadKudoAction(id)
+        .catch(() => null)
+        .then((kudo) => {
+          opening.current = false;
+          if (!kudo) {
+            toast.show(t("spot.openFailed"));
+          } else if (window.location.pathname === from) {
+            openKudo(kudo);
+          }
+        });
+    },
+    [openKudo, t, toast],
+  );
+
   const closeKudo = useCallback(() => {
     if (!closing.current && kudoIdFromPath(window.location.pathname)) {
       closing.current = true;
@@ -137,11 +163,12 @@ export function BoardProvider({
       heartOf,
       toggleHeart,
       openKudo,
+      openKudoById,
       closeKudo,
       copyLink,
       viewImage: setPicture,
     }),
-    [meId, heartOf, toggleHeart, openKudo, closeKudo, copyLink],
+    [meId, heartOf, toggleHeart, openKudo, openKudoById, closeKudo, copyLink],
   );
 
   const viewed = viewId ? seen[viewId] : undefined;

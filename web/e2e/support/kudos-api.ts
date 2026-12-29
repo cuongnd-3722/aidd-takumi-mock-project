@@ -47,6 +47,18 @@ export function kudosApi(request: APIRequestContext) {
     return (await response.json()) as FeedRecord[];
   };
 
+  const count = async (
+    session: keyof SessionFile = "shared",
+  ): Promise<number> => {
+    const response = await request.get(
+      `${url}/rest/v1/kudos_feed?status=eq.public&select=id`,
+      {
+        headers: { ...headers(session), Prefer: "count=exact", Range: "0-0" },
+      },
+    );
+    return Number(response.headers()["content-range"].split("/")[1]);
+  };
+
   const profileId = async (session: keyof SessionFile): Promise<string> => {
     const [profile] = await rpc<{ id: string }[]>(session, "my_profile", {});
     return profile.id;
@@ -82,5 +94,5 @@ export function kudosApi(request: APIRequestContext) {
     return row;
   };
 
-  return { feed, send, stats, profileId };
+  return { feed, count, send, stats, profileId };
 }

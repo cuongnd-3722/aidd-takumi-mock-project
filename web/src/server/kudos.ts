@@ -15,6 +15,11 @@ import {
   type ProfileStatsView,
   type StatsRow,
 } from "@/lib/kudos";
+import {
+  SPOTLIGHT_PEOPLE_MAX,
+  TICKER_SIZE,
+  type SpotlightData,
+} from "@/lib/spotlight-layout";
 import { requireSession } from "./session";
 
 const BUCKET = "kudo-images";
@@ -126,18 +131,6 @@ export async function getKudo(id: string): Promise<BoardKudo | null> {
   return data ? (await withImages(supabase, [data as FeedRow]))[0] : null;
 }
 
-export async function getKudosTotal(): Promise<number> {
-  const supabase = await requireSession();
-  const { count, error } = await supabase
-    .from("kudos_feed")
-    .select("id", { count: "exact", head: true })
-    .eq("status", "public");
-  if (error) {
-    throw new Error(`Could not count kudos: ${error.message}`);
-  }
-  return count ?? 0;
-}
-
 async function statsOf(
   supabase: Supabase,
   id: string,
@@ -222,4 +215,42 @@ export async function getActiveCampaign(): Promise<Campaign | null> {
   return data
     ? { startsAt: data.starts_at as string, endsAt: data.ends_at as string }
     : null;
+}
+
+export async function getSpotlight(): Promise<SpotlightData> {
+  const supabase = await requireSession();
+  const [people, latest] = await Promise.all([
+    supabase
+      .from("kudo_spotlight")
+      .select("recipient_id, recipient_name, kudos, latest_kudo_id, latest_at")
+      .order("kudos", { ascending: false })
+      .order("recipient_id")
+      .limit(SPOTLIGHT_PEOPLE_MAX),
+    supabase
+      .from("kudos_feed")
+      .select("id, created_at, recipient_name", { count: "exact" })
+      .eq("status", "public")
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
+      .limit(TICKER_SIZE),
+  ]);
+  const error = people.error ?? latest.error;
+  if (error) {
+    throw new Error(`Could not load the spotlight: ${error.message}`);
+  }
+  return {
+    total: latest.count ?? 0,
+    people: (people.data ?? []).map((row) => ({
+      id: row.recipient_id as string,
+      name: row.recipient_name as string,
+      kudos: row.kudos as number,
+      latestKudoId: row.latest_kudo_id as string,
+      latestAt: row.latest_at as string,
+    })),
+    ticker: (latest.data ?? []).map((row) => ({
+      id: row.id as string,
+      name: row.recipient_name as string,
+      at: row.created_at as string,
+    })),
+  };
 }
