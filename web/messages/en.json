@@ -86,6 +86,101 @@
     "title": "Sun* Kudos",
     "highlight": "NEW IN SAA 2025",
     "description": "An activity to recognize and thank colleagues — held for the first time for all Sunners. It launches in November 2025, encouraging Sunners to share recognition and thanks for their colleagues on the system announced by the Organizing Committee. These messages will be a reference for the Heads Council when selecting award winners.",
-    "details": "Details"
+    "details": "Details",
+    "write": {
+      "title": "Send thanks and recognition to a teammate",
+      "recipient": "Recipient",
+      "recipientPlaceholder": "Search",
+      "noPeople": "No one found",
+      "kudoTitle": "Title",
+      "kudoTitlePlaceholder": "Give your teammate a title",
+      "kudoTitleHint": "Example: The one who keeps me motivated.\nThe title is shown as the headline of your Kudos.",
+      "message": "Message",
+      "messagePlaceholder": "Send your thanks and recognition to a teammate here!\nE.g. Thank you for leading the way and keeping the pace during the final sprint of the project...",
+      "mentionHint": "Type “@ + name” to mention another colleague",
+      "mentionList": "Mention a colleague",
+      "bold": "Bold",
+      "italic": "Italic",
+      "strike": "Strikethrough",
+      "orderedList": "Numbered list",
+      "link": "Insert link",
+      "quote": "Quote",
+      "toolbar": "Formatting",
+      "standards": "Community standards",
+      "hashtag": "Hashtag",
+      "addHashtag": "Add hashtag",
+      "max5": "Up to 5",
+      "removeHashtag": "Remove #{name}",
+      "image": "Image",
+      "addImage": "Add image",
+      "removeImage": "Remove image {name}",
+      "uploading": "Uploading",
+      "imageType": "Only JPEG, PNG or WebP images are accepted.",
+      "imageSize": "Each image can be up to 5 MB.",
+      "imageFailed": "The image could not be uploaded. Please try again.",
+      "anonymous": "Send thanks and recognition anonymously",
+      "nickname": "Anonymous nickname",
+      "nicknamePlaceholder": "E.g. Doraemon",
+      "cancel": "Cancel",
+      "send": "Send",
+      "sending": "Sending",
+      "sent": "Kudos sent!",
+      "missing": "Fill in Recipient, Message and Hashtag to send your Kudos!",
+      "errors": {
+        "recipient": "The recipient is not valid. You cannot send Kudos to yourself.",
+        "title": "The title needs 1 to 100 characters.",
+        "body": "The message needs 1 to 1,000 characters.",
+        "hashtags": "Choose 1 to 5 hashtags.",
+        "images": "An attached image is not valid. Remove it and add it again.",
+        "nickname": "The anonymous nickname needs 1 to 50 characters.",
+        "session": "Your session has ended. Please sign in again.",
+        "unknown": "The Kudos could not be sent. Please try again.",
+        "bodyFormat": "The message has too much formatting or too many links. Please shorten it."
+      },
+      "linkTitle": "Add link",
+      "linkText": "Text",
+      "linkUrl": "URL",
+      "linkSave": "Save",
+      "linkErrors": {
+        "textRequired": "Enter the text to show.",
+        "textTooLong": "The text can be up to 100 characters.",
+        "urlRequired": "Enter the URL.",
+        "urlInvalid": "The URL must start with http:// or https://"
+      }
+    },
+    "rules": {
+      "title": "Rules",
+      "close": "Close",
+      "write": "Write KUDOS",
+      "heroHeading": "KUDOS RECEIVERS: HERO BADGES FOR POSITIVE IMPACT",
+      "heroIntro": "Based on how many teammates send you Kudos, you earn the matching Hero badge, shown right next to your profile name",
+      "hero": {
+        "new": {
+          "name": "New Hero",
+          "rule": "1-4 people sent you Kudos",
+          "text": "The journey of spreading good things begins – the first thanks and recognition have found you."
+        },
+        "rising": {
+          "name": "Rising Hero",
+          "rule": "5-9 people sent you Kudos",
+          "text": "You are growing in your teammates' hearts through your kindness and dedication."
+        },
+        "super": {
+          "name": "Super Hero",
+          "rule": "10–20 people sent you Kudos",
+          "text": "You have become a trusted and beloved figure, always ready to help and remembered by many teammates."
+        },
+        "legend": {
+          "name": "Legend Hero",
+          "rule": "More than 20 people sent you Kudos",
+          "text": "You have become a legend – someone who leaves an unforgettable mark on the team through heart and action."
+        }
+      },
+      "senderHeading": "KUDOS SENDERS: COLLECT ALL 6 ICONS AND GET A MYSTERY GIFT",
+      "senderText": "Every Kudos you send is posted on the system and collects ❤️ from the Sunner community. For every 5 ❤️, you get to open 1 Secret Box, with a chance to receive one of SAA's 6 exclusive icons.",
+      "collectText": "Sunners who collect all 6 icons will receive a mystery gift from SAA 2025.",
+      "nationalHeading": "THE PEOPLE'S KUDOS",
+      "nationalText": "The 5 Kudos with the most ❤️ across Sun* officially become the People's Kudos and receive a special gift from SAA 2025: Root Further."
+    }
   }
 }

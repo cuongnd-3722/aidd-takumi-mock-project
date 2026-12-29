@@ -10,6 +10,8 @@ type ModalProps = {
   onClose(): void;
   title: string;
   variant?: "center" | "side";
+  tone?: "dark" | "light";
+  hideClose?: boolean;
   children: ReactNode;
 };
 
@@ -18,7 +20,17 @@ const SHAPE = {
   side: "my-0 mr-0 ml-auto h-dvh max-h-dvh w-full max-w-[553px]",
 };
 
-export function Modal({ open, onClose, title, variant = "center", children }: ModalProps) {
+const TONE = {
+  dark: "border border-gold-line bg-panel text-white",
+  light: "bg-[#fff8e1] text-ink",
+};
+
+const TITLE = {
+  center: "text-2xl leading-8 sm:text-[32px] sm:leading-10",
+  side: "text-[32px] leading-10 sm:text-[45px] sm:leading-[52px]",
+};
+
+export function Modal({ open, onClose, title, variant = "center", tone = "dark", hideClose = false, children }: ModalProps) {
   const t = useTranslations("common");
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -50,11 +62,14 @@ export function Modal({ open, onClose, title, variant = "center", children }: Mo
       ref={ref}
       aria-labelledby={titleId}
       onCancel={(event) => {
+        if (event.target !== event.currentTarget) {
+          return;
+        }
         event.preventDefault();
         onClose();
       }}
-      onClose={() => {
-        if (open) {
+      onClose={(event) => {
+        if (open && event.target === event.currentTarget && !event.currentTarget.open) {
           onClose();
         }
       }}
@@ -66,20 +81,25 @@ export function Modal({ open, onClose, title, variant = "center", children }: Mo
           onClose();
         }
       }}
-      className={`${SHAPE[variant]} flex-col overflow-hidden border border-gold-line bg-panel text-white backdrop:bg-ink/80 open:flex`}
+      className={`${SHAPE[variant]} ${TONE[tone]} flex-col overflow-hidden backdrop:bg-ink/80 open:flex`}
     >
       <header className="flex items-start justify-between gap-4 px-6 pt-6 sm:px-10 sm:pt-10">
-        <h2 id={titleId} className="text-2xl leading-8 font-bold text-gold sm:text-[32px] sm:leading-10">
+        <h2
+          id={titleId}
+          className={`${TITLE[variant]} font-bold ${tone === "light" ? "text-ink" : "text-gold"} ${hideClose && variant === "center" ? "w-full text-center" : ""}`}
+        >
           {title}
         </h2>
-        <button
-          type="button"
-          aria-label={t("close")}
-          onClick={onClose}
-          className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-gold"
-        >
-          <Icon src="/assets/home/icon-close.svg" />
-        </button>
+        {hideClose ? null : (
+          <button
+            type="button"
+            aria-label={t("close")}
+            onClick={onClose}
+            className={`flex size-10 shrink-0 cursor-pointer items-center justify-center rounded focus-visible:outline-2 ${tone === "light" ? "hover:bg-ink/10 focus-visible:outline-ink" : "hover:bg-gold/10 focus-visible:outline-gold"}`}
+          >
+            <Icon src="/assets/home/icon-close.svg" />
+          </button>
+        )}
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto px-6 pt-6 pb-6 sm:px-10 sm:pb-10">{children}</div>
       {open ? <ToastRegion inDialog /> : null}

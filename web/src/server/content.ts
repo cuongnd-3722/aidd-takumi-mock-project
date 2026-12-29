@@ -30,3 +30,14 @@ export async function getEvent(): Promise<EventView> {
   }
   return toEventView(data as EventSettingsRow, resolveLocale(await getLocale()));
 }
+
+export type Hashtag = { id: number; name: string };
+
+export async function getHashtags(): Promise<Hashtag[]> {
+  const supabase = await requireSession();
+  const { data, error } = await supabase.from("hashtags").select("id, name").order("sort_order");
+  if (error) {
+    throw new Error(`Could not load hashtags: ${error.message}`);
+  }
+  return data as Hashtag[];
+}

@@ -86,6 +86,101 @@
     "title": "Sun* Kudos",
     "highlight": "ĐIỂM MỚI CỦA SAA 2025",
     "description": "Hoạt động ghi nhận và cảm ơn đồng nghiệp - lần đầu tiên được diễn ra dành cho tất cả Sunner. Hoạt động sẽ được triển khai vào tháng 11/2025, khuyến khích người Sun* chia sẻ những lời ghi nhận, cảm ơn đồng nghiệp trên hệ thống do BTC công bố. Đây sẽ là chất liệu để Hội đồng Heads tham khảo trong quá trình lựa chọn người đạt giải.",
-    "details": "Chi tiết"
+    "details": "Chi tiết",
+    "write": {
+      "title": "Gửi lời cám ơn và ghi nhận đến đồng đội",
+      "recipient": "Người nhận",
+      "recipientPlaceholder": "Tìm kiếm",
+      "noPeople": "Không tìm thấy ai",
+      "kudoTitle": "Danh hiệu",
+      "kudoTitlePlaceholder": "Dành tặng một danh hiệu cho đồng đội",
+      "kudoTitleHint": "Ví dụ: Người truyền động lực cho tôi.\nDanh hiệu sẽ hiển thị làm tiêu đề Kudos của bạn.",
+      "message": "Lời nhắn",
+      "messagePlaceholder": "Hãy gửi lời cảm ơn và ghi nhận đến đồng đội tại đây nhé!\nVD: Cảm ơn bạn vì tinh thần dẫn dắt và khả năng \"giữ nhịp\" cực kỳ tốt trong giai đoạn nước rút của dự án...",
+      "mentionHint": "Bạn có thể “@ + tên” để nhắc tới đồng nghiệp khác",
+      "mentionList": "Nhắc tới đồng nghiệp",
+      "bold": "In đậm",
+      "italic": "In nghiêng",
+      "strike": "Gạch ngang",
+      "orderedList": "Danh sách đánh số",
+      "link": "Chèn liên kết",
+      "quote": "Trích dẫn",
+      "toolbar": "Định dạng",
+      "standards": "Tiêu chuẩn cộng đồng",
+      "hashtag": "Hashtag",
+      "addHashtag": "Thêm hashtag",
+      "max5": "Tối đa 5",
+      "removeHashtag": "Bỏ #{name}",
+      "image": "Image",
+      "addImage": "Thêm ảnh",
+      "removeImage": "Bỏ ảnh {name}",
+      "uploading": "Đang tải lên",
+      "imageType": "Chỉ nhận ảnh JPEG, PNG hoặc WebP.",
+      "imageSize": "Mỗi ảnh tối đa 5 MB.",
+      "imageFailed": "Không tải được ảnh lên. Vui lòng thử lại.",
+      "anonymous": "Gửi lời cám ơn và ghi nhận ẩn danh",
+      "nickname": "Nickname ẩn danh",
+      "nicknamePlaceholder": "Ví dụ: Doraemon",
+      "cancel": "Hủy",
+      "send": "Gửi",
+      "sending": "Đang gửi",
+      "sent": "Đã gửi Kudos!",
+      "missing": "Bạn cần điền đủ Người nhận, Lời nhắn gửi và Hashtag để gửi Kudos!",
+      "errors": {
+        "recipient": "Người nhận không hợp lệ. Bạn không thể gửi Kudos cho chính mình.",
+        "title": "Danh hiệu cần từ 1 đến 100 ký tự.",
+        "body": "Lời nhắn cần từ 1 đến 1.000 ký tự.",
+        "hashtags": "Hãy chọn từ 1 đến 5 hashtag.",
+        "images": "Ảnh đính kèm không hợp lệ. Hãy bỏ ảnh và thêm lại.",
+        "nickname": "Nickname ẩn danh cần từ 1 đến 50 ký tự.",
+        "session": "Phiên đăng nhập đã hết. Vui lòng đăng nhập lại.",
+        "unknown": "Không gửi được Kudos. Vui lòng thử lại.",
+        "bodyFormat": "Lời nhắn có quá nhiều định dạng hoặc liên kết. Hãy rút gọn bớt."
+      },
+      "linkTitle": "Thêm đường dẫn",
+      "linkText": "Nội dung",
+      "linkUrl": "URL",
+      "linkSave": "Lưu",
+      "linkErrors": {
+        "textRequired": "Hãy nhập nội dung hiển thị.",
+        "textTooLong": "Nội dung tối đa 100 ký tự.",
+        "urlRequired": "Hãy nhập URL.",
+        "urlInvalid": "URL phải bắt đầu bằng http:// hoặc https://"
+      }
+    },
+    "rules": {
+      "title": "Thể lệ",
+      "close": "Đóng",
+      "write": "Viết KUDOS",
+      "heroHeading": "NGƯỜI NHẬN KUDOS: HUY HIỆU HERO CHO NHỮNG ẢNH HƯỞNG TÍCH CỰC",
+      "heroIntro": "Dựa trên số lượng đồng đội gửi trao Kudos, bạn sẽ sở hữu Huy hiệu Hero tương ứng, được hiển thị trực tiếp cạnh tên profile",
+      "hero": {
+        "new": {
+          "name": "New Hero",
+          "rule": "Có 1-4 người gửi Kudos cho bạn",
+          "text": "Hành trình lan tỏa điều tốt đẹp bắt đầu – những lời cảm ơn và ghi nhận đầu tiên đã tìm đến bạn."
+        },
+        "rising": {
+          "name": "Rising Hero",
+          "rule": "Có 5-9 người gửi Kudos cho bạn",
+          "text": "Hình ảnh bạn đang lớn dần trong trái tim đồng đội bằng sự tử tế và cống hiến của mình."
+        },
+        "super": {
+          "name": "Super Hero",
+          "rule": "Có 10–20 người gửi Kudos cho bạn",
+          "text": "Bạn đã trở thành biểu tượng được tin tưởng và yêu quý, người luôn sẵn sàng hỗ trợ và được nhiều đồng đội nhớ đến."
+        },
+        "legend": {
+          "name": "Legend Hero",
+          "rule": "Có hơn 20 người gửi Kudos cho bạn",
+          "text": "Bạn đã trở thành huyền thoại – người để lại dấu ấn khó quên trong tập thể bằng trái tim và hành động của mình."
+        }
+      },
+      "senderHeading": "NGƯỜI GỬI KUDOS: SƯU TẬP TRỌN BỘ 6 ICON, NHẬN NGAY PHẦN QUÀ BÍ ẨN",
+      "senderText": "Mỗi lời Kudos bạn gửi sẽ được đăng tải trên hệ thống và nhận về những lượt ❤️ từ cộng đồng Sunner. Cứ mỗi 5 lượt ❤️, bạn sẽ được mở 1 Secret Box, với cơ hội nhận về một trong 6 icon độc quyền của SAA.",
+      "collectText": "Những Sunner thu thập trọn bộ 6 icon sẽ nhận về một phần quà bí ẩn từ SAA 2025.",
+      "nationalHeading": "KUDOS QUỐC DÂN",
+      "nationalText": "5 Kudos nhận về nhiều ❤️ nhất toàn Sun* sẽ chính thức trở thành Kudos Quốc Dân và được trao phần quà đặc biệt từ SAA 2025: Root Further."
+    }
   }
 }

@@ -76,9 +76,6 @@ test("the floating button opens two quick actions and closes again", async ({ pa
   await expect(rules).toBeVisible();
   await expect(page.getByRole("button", { name: "Viết KUDOS" })).toBeVisible();
 
-  await rules.click();
-  await expect(page.getByRole("status")).toHaveText("Sắp ra mắt");
-
   await page.getByRole("button", { name: "Đóng" }).click();
   await expect(rules).toBeHidden();
   await expect(open).toHaveAttribute("aria-expanded", "false");

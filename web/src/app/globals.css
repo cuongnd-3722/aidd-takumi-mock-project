@@ -59,3 +59,34 @@ body {
     scroll-behavior: auto;
   }
 }
+
+.kudo-body p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: #999999;
+  white-space: pre-line;
+  pointer-events: none;
+}
+
+.kudo-body ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+
+.kudo-body blockquote {
+  border-left: 3px solid var(--color-gold-line);
+  padding-left: 0.75rem;
+}
+
+.kudo-body a {
+  text-decoration: underline;
+}
+
+.kudo-body [data-mention] {
+  color: #b3261e;
+}
+
+.kudo-body s {
+  text-decoration: line-through;
+}
