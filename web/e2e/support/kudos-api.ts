@@ -79,6 +79,18 @@ export function kudosApi(request: APIRequestContext) {
       data,
     });
 
+  const openBox = (session: keyof SessionFile) =>
+    call(session, "open_secret_box", {});
+
+  const openBoxOnlyIf = (session: keyof SessionFile, filter: string) =>
+    request.post(`${url}/rest/v1/rpc/open_secret_box?${filter}`, {
+      headers: {
+        ...headers(session),
+        Accept: "application/vnd.pgrst.object+json",
+      },
+      data: {},
+    });
+
   const heart = (session: keyof SessionFile, id: string) =>
     rpc(session, "toggle_heart", { p_kudo: id });
 
@@ -140,6 +152,8 @@ export function kudosApi(request: APIRequestContext) {
     profile,
     profileId,
     heart,
+    openBox,
+    openBoxOnlyIf,
     setStatus,
     update,
   };

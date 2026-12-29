@@ -14,6 +14,7 @@ import {
 } from "@/lib/kudo-form";
 import { prepareKudoBody } from "@/lib/kudos";
 import { isKudoId, parseBoardFilters } from "@/lib/kudos-board";
+import { parseBoxResult, type BoxResult } from "@/lib/secret-box";
 import type { SpotlightData } from "@/lib/spotlight-layout";
 import {
   getFeedPage,
@@ -322,4 +323,22 @@ export async function loadKudoAction(id: unknown): Promise<BoardKudo | null> {
 
 export async function spotlightAction(): Promise<SpotlightData> {
   return getSpotlight();
+}
+
+export type OpenBoxResult = { ok: true; result: BoxResult } | { ok: false; error: "empty" | "unknown" };
+
+export async function openSecretBoxAction(): Promise<OpenBoxResult> {
+  const supabase = await requireSession();
+  const { data, error } = await supabase.rpc("open_secret_box").single();
+  if (error) {
+    if (error.message.includes("NO_SECRET_BOX")) {
+      revalidatePath("/", "layout");
+      return { ok: false, error: "empty" };
+    }
+    console.error("openSecretBoxAction failed:", error.message);
+    return { ok: false, error: "unknown" };
+  }
+  revalidatePath("/", "layout");
+  const result = parseBoxResult(data);
+  return result ? { ok: true, result } : { ok: false, error: "unknown" };
 }

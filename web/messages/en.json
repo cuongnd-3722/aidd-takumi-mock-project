@@ -235,7 +235,8 @@
       },
       "gifts": {
         "title": "10 LATEST SUNNERS TO RECEIVE A GIFT",
-        "empty": "No data yet"
+        "empty": "No data yet",
+        "got": "Received a mystery gift from the organisers"
       },
       "campaign": {
         "label": "Double-heart day",
@@ -276,6 +277,22 @@
       "receivedTotal": "Received: {count} Kudos",
       "sendTo": "Send thanks and recognition to {name}",
       "emptySent": "You have not sent any Kudos yet."
+    },
+    "box": {
+      "title": "DISCOVER YOUR SECRET BOX",
+      "hint": "Click the box to open it",
+      "open": "Open Secret Box",
+      "opening": "Opening…",
+      "success": "Secret Box opened",
+      "unopened": "Unopened Secret Boxes",
+      "failed": "The Secret Box could not be opened. Please try again.",
+      "empty": "You have no Secret Box left to open.",
+      "collected": "You have collected all 6 icons!",
+      "claim": "Claim gift",
+      "giftTitle": "Congratulations, you have received a gift from the SAA 2025 organisers",
+      "openGift": "Open the gift box",
+      "prize": "A mystery gift from the organisers",
+      "prizeNote": "The organisers will contact you to hand over the gift after the event."
     }
   }
 }

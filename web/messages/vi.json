@@ -235,7 +235,8 @@
       },
       "gifts": {
         "title": "10 SUNNER NHẬN QUÀ MỚI NHẤT",
-        "empty": "Chưa có dữ liệu"
+        "empty": "Chưa có dữ liệu",
+        "got": "Nhận được quà bí ẩn từ BTC"
       },
       "campaign": {
         "label": "Ngày x2 tim",
@@ -276,6 +277,22 @@
       "receivedTotal": "Đã nhận: {count} Kudos",
       "sendTo": "Gửi lời cảm ơn và ghi nhận tới {name}",
       "emptySent": "Bạn chưa gửi Kudos nào."
+    },
+    "box": {
+      "title": "KHÁM PHÁ SECRET BOX CỦA BẠN",
+      "hint": "Click vào box để mở",
+      "open": "Mở Secret Box",
+      "opening": "Đang mở…",
+      "success": "Mở Secret Box thành công",
+      "unopened": "Secretbox chưa mở",
+      "failed": "Không mở được Secret Box. Vui lòng thử lại.",
+      "empty": "Bạn không còn Secret Box nào để mở.",
+      "collected": "Bạn đã sưu tập đủ 6 icon!",
+      "claim": "Nhận quà",
+      "giftTitle": "Chúc mừng bạn đã nhận được phần quà từ BTC SAA 2025",
+      "openGift": "Mở hộp quà",
+      "prize": "Quà bí ẩn từ BTC",
+      "prizeNote": "BTC sẽ liên hệ để trao quà sau sự kiện."
     }
   }
 }

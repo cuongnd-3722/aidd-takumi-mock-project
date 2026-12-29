@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
-import { E2E_ADMIN_EMAIL, E2E_SECOND_EMAIL, E2E_USER_EMAIL, SESSION_FILE, type SessionCookie, type SessionFile } from "./session-cookie";
+import { E2E_ADMIN_EMAIL, E2E_BOXES_EMAIL, E2E_SECOND_EMAIL, E2E_USER_EMAIL, SESSION_FILE, type SessionCookie, type SessionFile } from "./session-cookie";
 import { localSupabase, readLocalStatus } from "./supabase-local";
 
 async function mintSession(url: string, publishableKey: string, email: string, password: string): Promise<SessionCookie[]> {
@@ -41,6 +41,7 @@ export default async function globalSetup(): Promise<void> {
     [E2E_USER_EMAIL, "E2E Sunner"],
     [E2E_SECOND_EMAIL, "E2E Second"],
     [E2E_ADMIN_EMAIL, "E2E Admin"],
+    [E2E_BOXES_EMAIL, "E2E Vault"],
   ]) {
     const { error } = await admin.auth.admin.createUser({
       email,
@@ -62,6 +63,7 @@ export default async function globalSetup(): Promise<void> {
     disposable: await mintSession(url, publishableKey, E2E_USER_EMAIL, password),
     second: await mintSession(url, publishableKey, E2E_SECOND_EMAIL, password),
     admin: await mintSession(url, publishableKey, E2E_ADMIN_EMAIL, password),
+    boxes: await mintSession(url, publishableKey, E2E_BOXES_EMAIL, password),
   };
   writeFileSync(SESSION_FILE, JSON.stringify(sessions), { mode: 0o600 });
 }

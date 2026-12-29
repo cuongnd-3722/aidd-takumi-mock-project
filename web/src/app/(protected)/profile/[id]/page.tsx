@@ -8,6 +8,7 @@ import { ProfileKudos } from "@/components/profile/profile-kudos";
 import { SendToButton } from "@/components/profile/send-to-button";
 import { formatCount } from "@/lib/kudos-board";
 import { getProfileKudos, getProfilePreview } from "@/server/kudos";
+import { getBadges } from "@/server/rewards";
 import { getCurrentProfile } from "@/server/session";
 
 export const metadata: Metadata = { title: "Profile" };
@@ -26,14 +27,15 @@ export default async function ProfilePage({
   if (!profile) {
     notFound();
   }
-  const [t, board, kudos] = await Promise.all([
+  const [t, board, kudos, badges] = await Promise.all([
     getTranslations("kudos.profile"),
     getTranslations("kudos.board"),
     getProfileKudos({ tab: "received", id: profile.id }, null),
+    getBadges(profile.id),
   ]);
   return (
     <main id="main" className="flex flex-col gap-10 pb-24">
-      <ProfileHeader profile={profile} mine={false} badges={[]} />
+      <ProfileHeader profile={profile} mine={false} badges={badges} />
       <BoardProvider meId={me.id}>
         <div className="page-gutter flex flex-col items-center gap-20 sm:gap-[120px]">
           <div className="w-full max-w-[680px]">

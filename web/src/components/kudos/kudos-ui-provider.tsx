@@ -2,34 +2,74 @@
 
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
-import { loadKudoAction, type PersonOption } from "@/app/(protected)/kudos/actions";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useReducer,
+  useState,
+  type ReactNode,
+} from "react";
+import {
+  loadKudoAction,
+  type PersonOption,
+} from "@/app/(protected)/kudos/actions";
 import { useToast } from "@/hooks/use-toast";
+import { boxReducer, initialBox } from "@/lib/secret-box";
 import type { Hashtag } from "@/server/content";
 import type { BoardKudo } from "@/server/kudos";
 import { RulesPanel } from "./rules-panel";
 
-const WriteKudoModal = dynamic(() => import("./write-kudo-modal").then((module) => module.WriteKudoModal), { ssr: false });
+const SecretBoxModal = dynamic(
+  () =>
+    import("../secret-box/secret-box-modal").then(
+      (module) => module.SecretBoxModal,
+    ),
+  { ssr: false },
+);
+const WriteKudoModal = dynamic(
+  () => import("./write-kudo-modal").then((module) => module.WriteKudoModal),
+  { ssr: false },
+);
 
 type KudosUi = {
   openWriteKudo(recipient?: PersonOption): void;
   openEditKudo(kudo: BoardKudo): void;
   openRules(): void;
+  openSecretBox(unopened: number): void;
   patches: Record<string, BoardKudo>;
 };
 
 const KudosUiContext = createContext<KudosUi | null>(null);
 
-export function KudosUiProvider({ hashtags, children }: { hashtags: Hashtag[]; children: ReactNode }) {
+export function KudosUiProvider({
+  hashtags,
+  children,
+}: {
+  hashtags: Hashtag[];
+  children: ReactNode;
+}) {
   const t = useTranslations("kudos.write");
   const toast = useToast();
-  const [write, setWrite] = useState<{ round: number; open: boolean; recipient: PersonOption | null; editing: BoardKudo | null }>({
+  const [write, setWrite] = useState<{
+    round: number;
+    open: boolean;
+    recipient: PersonOption | null;
+    editing: BoardKudo | null;
+  }>({
     round: 0,
     open: false,
     recipient: null,
     editing: null,
   });
   const [rulesOpen, setRulesOpen] = useState(false);
+  const [box, dispatchBox] = useReducer(boxReducer, 0, initialBox);
+  const [boxDialog, setBoxDialog] = useState({ used: false, open: false });
+  const openSecretBox = useCallback((unopened: number) => {
+    dispatchBox({ type: "reopen", unopened });
+    setBoxDialog({ used: true, open: true });
+  }, []);
   const [patches, setPatches] = useState<Record<string, BoardKudo>>({});
   const refresh = useCallback((id: string) => {
     loadKudoAction(id).then(
@@ -40,7 +80,12 @@ export function KudosUiProvider({ hashtags, children }: { hashtags: Hashtag[]; c
 
   const openWriteKudo = useCallback((recipient?: PersonOption) => {
     setRulesOpen(false);
-    setWrite((current) => ({ round: current.round + 1, open: true, recipient: recipient ?? null, editing: null }));
+    setWrite((current) => ({
+      round: current.round + 1,
+      open: true,
+      recipient: recipient ?? null,
+      editing: null,
+    }));
   }, []);
   const openEditKudo = useCallback(
     (kudo: BoardKudo) => {
@@ -48,17 +93,29 @@ export function KudosUiProvider({ hashtags, children }: { hashtags: Hashtag[]; c
         toast.show(t("imagesUnavailable"));
         return;
       }
-      setWrite((current) => ({ round: current.round + 1, open: true, recipient: null, editing: kudo }));
+      setWrite((current) => ({
+        round: current.round + 1,
+        open: true,
+        recipient: null,
+        editing: kudo,
+      }));
     },
     [t, toast],
   );
   const openRules = useCallback(() => setRulesOpen(true), []);
-  const value = useMemo(() => ({ openWriteKudo, openEditKudo, openRules, patches }), [openWriteKudo, openEditKudo, openRules, patches]);
+  const value = useMemo(
+    () => ({ openWriteKudo, openEditKudo, openRules, openSecretBox, patches }),
+    [openWriteKudo, openEditKudo, openRules, openSecretBox, patches],
+  );
 
   return (
     <KudosUiContext value={value}>
       {children}
-      <RulesPanel open={rulesOpen} onClose={() => setRulesOpen(false)} onWrite={() => openWriteKudo()} />
+      <RulesPanel
+        open={rulesOpen}
+        onClose={() => setRulesOpen(false)}
+        onWrite={() => openWriteKudo()}
+      />
       {write.round > 0 ? (
         <WriteKudoModal
           key={write.round}
@@ -68,6 +125,14 @@ export function KudosUiProvider({ hashtags, children }: { hashtags: Hashtag[]; c
           initialRecipient={write.recipient}
           editing={write.editing}
           onSaved={refresh}
+        />
+      ) : null}
+      {boxDialog.used ? (
+        <SecretBoxModal
+          open={boxDialog.open}
+          state={box}
+          dispatch={dispatchBox}
+          onClose={() => setBoxDialog({ used: true, open: false })}
         />
       ) : null}
     </KudosUiContext>

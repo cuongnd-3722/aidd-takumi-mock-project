@@ -18,6 +18,7 @@ import {
   getSpotlight,
   getStats,
 } from "@/server/kudos";
+import { getLatestGifts } from "@/server/rewards";
 import { getCurrentProfile } from "@/server/session";
 
 export const metadata: Metadata = { title: "Sun* Kudos" };
@@ -38,6 +39,7 @@ export default async function KudosBoardPage({ searchParams }: PageProps) {
     spotlight,
     stats,
     campaign,
+    gifts,
   ] = await Promise.all([
     getTranslations("kudos.board"),
     getHashtags(),
@@ -47,6 +49,7 @@ export default async function KudosBoardPage({ searchParams }: PageProps) {
     getSpotlight(),
     getStats(me.id),
     getActiveCampaign(),
+    getLatestGifts(),
   ]);
   const filterKey = `${filters.hashtagId}-${filters.departmentId}`;
 
@@ -119,7 +122,7 @@ export default async function KudosBoardPage({ searchParams }: PageProps) {
               initial={feed}
               filters={filters}
             />
-            <BoardSidebar stats={stats} campaign={campaign} />
+            <BoardSidebar stats={stats} campaign={campaign} gifts={gifts} />
           </div>
         </section>
       </BoardProvider>

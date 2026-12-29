@@ -71,7 +71,7 @@ export async function ProfileHeader({
       >
         {BADGES.map((badge) =>
           badges.includes(badge) ? (
-            <li key={badge} className="flex w-16 flex-col items-center gap-2">
+            <li key={badge} data-owned="true" className="flex w-16 flex-col items-center gap-2">
               <Image
                 src={`/assets/kudos/badge-${badge}.webp`}
                 alt=""

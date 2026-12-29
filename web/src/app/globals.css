@@ -90,3 +90,16 @@ body {
 .kudo-body s {
   text-decoration: line-through;
 }
+
+@keyframes box-shake {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  25% {
+    transform: translateX(-1%) rotate(-0.6deg);
+  }
+  75% {
+    transform: translateX(1%) rotate(0.6deg);
+  }
+}

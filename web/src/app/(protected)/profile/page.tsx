@@ -14,6 +14,7 @@ import {
   getProfileKudos,
   getProfilePreview,
 } from "@/server/kudos";
+import { getBadges } from "@/server/rewards";
 import { getCurrentProfile } from "@/server/session";
 
 export const metadata: Metadata = { title: "Profile" };
@@ -25,20 +26,21 @@ type PageProps = {
 export default async function MyProfilePage({ searchParams }: PageProps) {
   const tab = parseProfileTab((await searchParams).tab);
   const me = await getCurrentProfile();
-  const [t, board, profile, kudos, sent, campaign] = await Promise.all([
+  const [t, board, profile, kudos, sent, campaign, badges] = await Promise.all([
     getTranslations("kudos.profile"),
     getTranslations("kudos.board"),
     getProfilePreview(me.id),
     getProfileKudos(tab === "sent" ? { tab } : { tab, id: me.id }, null),
     countProfileKudos({ tab: "sent" }),
     getActiveCampaign(),
+    getBadges(me.id),
   ]);
   if (!profile) {
     throw new Error("The signed-in profile could not be loaded");
   }
   return (
     <main id="main" className="flex flex-col gap-16 pb-24">
-      <ProfileHeader profile={profile} mine badges={[]} />
+      <ProfileHeader profile={profile} mine badges={badges} />
       <BoardProvider meId={me.id}>
         <div className="page-gutter flex flex-col items-center gap-20 sm:gap-[120px]">
           <aside
