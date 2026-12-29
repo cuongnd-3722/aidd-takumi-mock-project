@@ -25,6 +25,7 @@ Authorized redirect URI on Google: `http://127.0.0.1:54321/auth/v1/callback`.
 | `npm start` | Start the stack; applies migrations and the seed on first start |
 | `npm run status` | Print the API URL and keys (copy the URL and publishable key into `web/.env.local`) |
 | `npm run reset` | Drop the local database, re-apply migrations and `supabase/seed.sql` |
+| `npm run dev-user` | Create (or re-key) a local dev user and write `DEV_LOGIN_*` into `web/.env.local`, for signing in without Google |
 | `npm stop` | Stop the stack |
 
 Restart the stack after changing `.env` or `supabase/config.jsonc`.
@@ -44,6 +45,7 @@ The English text is machine-translated and needs review before release.
 ## Sign-in rules
 
 - Only Google sign-in creates accounts. The `only_google_signups` database hook rejects every other signup, including email and password.
+- Local development can skip Google: after `npm run dev-user`, open `/auth/dev-login` in the web app. That route answers 404 unless the app runs in development mode against local Supabase with a dev user configured.
 - Any Google account can sign in. There is no company-domain restriction yet.
 - Logging out clears the session of that browser. An access token that was copied elsewhere stays valid until it expires (one hour at most).
 

@@ -3,10 +3,10 @@ export type GuardDecision =
   | { action: "redirect"; to: "/login" | "/" };
 
 const LOGIN_PATH = "/login";
-const AUTH_CALLBACK_PATH = "/auth/callback";
+const SELF_GUARDED_PATHS = ["/auth/callback", "/auth/dev-login"];
 
 export function decideRoute(pathname: string, isAuthenticated: boolean): GuardDecision {
-  if (pathname === AUTH_CALLBACK_PATH) {
+  if (SELF_GUARDED_PATHS.includes(pathname)) {
     return { action: "allow" };
   }
   if (pathname === LOGIN_PATH) {

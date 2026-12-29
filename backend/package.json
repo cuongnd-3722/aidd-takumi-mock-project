@@ -5,7 +5,8 @@
     "start": "supabase start",
     "stop": "supabase stop",
     "status": "supabase status",
-    "reset": "supabase db reset"
+    "reset": "supabase db reset",
+    "dev-user": "node scripts/dev-user.mjs"
   },
   "devDependencies": {
     "supabase": "^3.8.0"

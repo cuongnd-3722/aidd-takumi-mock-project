@@ -25,6 +25,10 @@ describe("decideRoute", () => {
     expect(decideRoute("/auth/callback", isAuthenticated)).toEqual({ action: "allow" });
   });
 
+  it.each([true, false])("leaves the development sign-in to its own route (authenticated=%s)", (isAuthenticated) => {
+    expect(decideRoute("/auth/dev-login", isAuthenticated)).toEqual({ action: "allow" });
+  });
+
   it("guards paths that only look like the sign-in callback", () => {
     expect(decideRoute("/auth/callback/extra", false)).toEqual({ action: "redirect", to: "/login" });
     expect(decideRoute("/auth", false)).toEqual({ action: "redirect", to: "/login" });

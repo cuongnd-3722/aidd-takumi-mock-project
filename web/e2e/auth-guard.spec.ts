@@ -126,3 +126,8 @@ test("a signed-in user can read awards but cannot change them", async ({ request
   expect(rows).toHaveLength(6);
   expect(rows.at(-1)).toEqual({ slug: "mvp", quantity: 1 });
 });
+
+test("the development sign-in does not exist unless a dev user is configured", async ({ request }) => {
+  const response = await request.get("/auth/dev-login", { maxRedirects: 0 });
+  expect(response.status()).toBe(404);
+});
