@@ -6,7 +6,7 @@ import { removeKudoImageAction, uploadKudoImageAction } from "@/app/(protected)/
 import { checkImageFile, KUDO_IMAGE_TYPES, KUDO_LIMITS } from "@/lib/kudo-form";
 import { CloseIcon, PlusIcon } from "./icons";
 
-export type KudoImage = { key: string; name: string; preview: string; path: string | null };
+export type KudoImage = { key: string; name: string; preview: string; path: string | null; kept?: boolean };
 
 type ImageFieldProps = {
   images: KudoImage[];
@@ -62,7 +62,7 @@ export function ImageField({ images, onChange, discarded, labels }: ImageFieldPr
   const remove = (image: KudoImage) => {
     removed.current.add(image.key);
     onChange((current) => current.filter((item) => item.key !== image.key));
-    if (image.path) {
+    if (image.path && !image.kept) {
       void removeKudoImageAction(image.path);
     }
     requestAnimationFrame(() => input.current?.focus());

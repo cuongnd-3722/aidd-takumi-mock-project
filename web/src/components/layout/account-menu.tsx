@@ -1,10 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { logout } from "@/app/login/actions";
 import { Avatar } from "@/components/ui/avatar";
 import { Icon } from "@/components/ui/icon";
-import { useComingSoon } from "@/hooks/use-coming-soon";
 import { useMenu } from "@/hooks/use-menu";
 
 const ITEM =
@@ -14,7 +14,6 @@ export type Account = { name: string; avatarUrl: string | null };
 
 export function AccountMenu({ account }: { account: Account }) {
   const t = useTranslations("common");
-  const { show } = useComingSoon();
   const { open, toggle, close, containerRef, triggerRef, onMenuKeyDown } = useMenu();
 
   return (
@@ -41,18 +40,10 @@ export function AccountMenu({ account }: { account: Account }) {
             <Avatar name={account.name} src={account.avatarUrl} size={32} />
             <span className="truncate">{account.name}</span>
           </p>
-          <button
-            type="button"
-            role="menuitem"
-            className={ITEM}
-            onClick={() => {
-              close();
-              show();
-            }}
-          >
+          <Link href="/profile" role="menuitem" className={ITEM} onClick={close}>
             {t("account.profile")}
             <Icon src="/assets/shared/icon-user.svg" />
-          </button>
+          </Link>
           <form action={logout}>
             <button type="submit" role="menuitem" className={ITEM}>
               {t("account.logout")}

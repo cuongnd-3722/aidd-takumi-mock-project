@@ -12,7 +12,7 @@ export type KudoDraft = {
 
 export type KudoField = "recipient" | "title" | "body" | "hashtags" | "images" | "nickname";
 export type LinkErrors = { text?: "required" | "tooLong"; url?: "required" | "invalid" };
-export type SendError = KudoField | "bodyFormat" | "session" | "unknown";
+export type SendError = KudoField | "bodyFormat" | "session" | "notYours" | "locked" | "unknown";
 
 export { KUDO_IMAGE_TYPES, KUDO_LIMITS };
 
@@ -104,6 +104,8 @@ const SEND_ERRORS: Record<string, SendError> = {
   KUDO_IMAGES: "images",
   KUDO_NICKNAME: "nickname",
   NOT_SIGNED_IN: "session",
+  KUDO_NOT_YOURS: "notYours",
+  KUDO_LOCKED: "locked",
 };
 
 export function sendErrorOf(message: string | undefined): SendError {

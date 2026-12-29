@@ -88,9 +88,10 @@ type KudoEditorProps = {
   describedBy?: string;
   labels: EditorLabels;
   onStandards(): void;
+  initialHtml?: string;
 };
 
-export function KudoEditor({ onChange, invalid, describedBy, labels, onStandards }: KudoEditorProps) {
+export function KudoEditor({ onChange, invalid, describedBy, labels, onStandards, initialHtml }: KudoEditorProps) {
   const mentionListId = useId();
   const [mention, setMention] = useState<MentionState | null>(null);
   const [mentionIndex, setMentionIndex] = useState(0);
@@ -175,6 +176,8 @@ export function KudoEditor({ onChange, invalid, describedBy, labels, onStandards
     editorProps: {
       attributes: { role: "textbox", "aria-multiline": "true", "aria-label": labels.message, class: "kudo-body min-h-[168px] outline-none" },
     },
+    content: initialHtml,
+    onCreate: ({ editor: current }) => setCount(textLength(current.getText({ blockSeparator: "\n" }))),
     onBlur: () => handlers.current.showMention(null),
     onUpdate: ({ editor: current }) => {
       const text = current.getText({ blockSeparator: "\n" });

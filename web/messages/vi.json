@@ -135,7 +135,10 @@
         "nickname": "Nickname ẩn danh cần từ 1 đến 50 ký tự.",
         "session": "Phiên đăng nhập đã hết. Vui lòng đăng nhập lại.",
         "unknown": "Không gửi được Kudos. Vui lòng thử lại.",
-        "bodyFormat": "Lời nhắn có quá nhiều định dạng hoặc liên kết. Hãy rút gọn bớt."
+        "bodyFormat": "Lời nhắn có quá nhiều định dạng hoặc liên kết. Hãy rút gọn bớt.",
+        "notYours": "Bạn chỉ có thể chỉnh sửa Kudos do mình gửi.",
+        "locked": "Kudos này đã bị ẩn nên không thể chỉnh sửa.",
+        "saveFailed": "Không lưu được thay đổi. Vui lòng thử lại."
       },
       "linkTitle": "Thêm đường dẫn",
       "linkText": "Nội dung",
@@ -146,7 +149,13 @@
         "textTooLong": "Nội dung tối đa 100 ký tự.",
         "urlRequired": "Hãy nhập URL.",
         "urlInvalid": "URL phải bắt đầu bằng http:// hoặc https://"
-      }
+      },
+      "editTitle": "Chỉnh sửa bài viết của bạn",
+      "save": "Lưu",
+      "saving": "Đang lưu",
+      "saved": "Đã lưu thay đổi!",
+      "imagesUnavailable": "Không tải được ảnh của Kudos này. Hãy tải lại trang rồi thử lại.",
+      "imageName": "Ảnh {index}"
     },
     "rules": {
       "title": "Thể lệ",
@@ -253,7 +262,20 @@
         "openFailed": "Không mở được Kudos này.",
         "skip": "Bỏ qua danh sách tên",
         "matches": "{count} kết quả"
-      }
+      },
+      "edit": "Chỉnh sửa",
+      "spam": "Spam"
+    },
+    "profile": {
+      "title": "KUDOS",
+      "collectionMine": "Bộ sưu tập icon của tôi",
+      "collectionOf": "Bộ sưu tập icon của {name}",
+      "notOwned": "{name} (chưa có)",
+      "received": "Đã nhận ({count})",
+      "sent": "Đã gửi ({count})",
+      "receivedTotal": "Đã nhận: {count} Kudos",
+      "sendTo": "Gửi lời cảm ơn và ghi nhận tới {name}",
+      "emptySent": "Bạn chưa gửi Kudos nào."
     }
   }
 }

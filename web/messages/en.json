@@ -135,7 +135,10 @@
         "nickname": "The anonymous nickname needs 1 to 50 characters.",
         "session": "Your session has ended. Please sign in again.",
         "unknown": "The Kudos could not be sent. Please try again.",
-        "bodyFormat": "The message has too much formatting or too many links. Please shorten it."
+        "bodyFormat": "The message has too much formatting or too many links. Please shorten it.",
+        "notYours": "You can only edit Kudos you sent.",
+        "locked": "This Kudos is hidden and can no longer be edited.",
+        "saveFailed": "The changes could not be saved. Please try again."
       },
       "linkTitle": "Add link",
       "linkText": "Text",
@@ -146,7 +149,13 @@
         "textTooLong": "The text can be up to 100 characters.",
         "urlRequired": "Enter the URL.",
         "urlInvalid": "The URL must start with http:// or https://"
-      }
+      },
+      "editTitle": "Edit your post",
+      "save": "Save",
+      "saving": "Saving",
+      "saved": "Changes saved!",
+      "imagesUnavailable": "The images of this Kudos could not be loaded. Reload the page and try again.",
+      "imageName": "Image {index}"
     },
     "rules": {
       "title": "Rules",
@@ -253,7 +262,20 @@
         "openFailed": "Could not open this Kudos.",
         "skip": "Skip the list of names",
         "matches": "{count} results"
-      }
+      },
+      "edit": "Edit",
+      "spam": "Spam"
+    },
+    "profile": {
+      "title": "KUDOS",
+      "collectionMine": "My icon collection",
+      "collectionOf": "{name}'s icon collection",
+      "notOwned": "{name} (not collected)",
+      "received": "Received ({count})",
+      "sent": "Sent ({count})",
+      "receivedTotal": "Received: {count} Kudos",
+      "sendTo": "Send thanks and recognition to {name}",
+      "emptySent": "You have not sent any Kudos yet."
     }
   }
 }

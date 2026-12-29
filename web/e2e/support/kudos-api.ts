@@ -59,10 +59,48 @@ export function kudosApi(request: APIRequestContext) {
     return Number(response.headers()["content-range"].split("/")[1]);
   };
 
-  const profileId = async (session: keyof SessionFile): Promise<string> => {
-    const [profile] = await rpc<{ id: string }[]>(session, "my_profile", {});
-    return profile.id;
+  const profile = async (
+    session: keyof SessionFile,
+  ): Promise<{ id: string; name: string }> => {
+    const [row] = await rpc<{ id: string; full_name: string }[]>(
+      session,
+      "my_profile",
+      {},
+    );
+    return { id: row.id, name: row.full_name };
   };
+
+  const profileId = async (session: keyof SessionFile): Promise<string> =>
+    (await profile(session)).id;
+
+  const call = (session: keyof SessionFile, name: string, data: object) =>
+    request.post(`${url}/rest/v1/rpc/${name}`, {
+      headers: headers(session),
+      data,
+    });
+
+  const heart = (session: keyof SessionFile, id: string) =>
+    rpc(session, "toggle_heart", { p_kudo: id });
+
+  const setStatus = async (id: string, status: "public" | "spam") => {
+    const response = await call("admin", "set_kudo_status", {
+      p_id: id,
+      p_status: status,
+    });
+    if (!response.ok()) {
+      throw new Error(`set_kudo_status failed: ${await response.text()}`);
+    }
+  };
+
+  const update = (session: keyof SessionFile, id: string, title: string) =>
+    call(session, "update_kudo", {
+      p_id: id,
+      p_title: title,
+      p_body_html: "<p>Changed through the API</p>",
+      p_body_text: "Changed through the API",
+      p_hashtag_ids: [1],
+      p_image_paths: [],
+    });
 
   const send = async (
     from: keyof SessionFile,
@@ -94,5 +132,15 @@ export function kudosApi(request: APIRequestContext) {
     return row;
   };
 
-  return { feed, count, send, stats, profileId };
+  return {
+    feed,
+    count,
+    send,
+    stats,
+    profile,
+    profileId,
+    heart,
+    setStatus,
+    update,
+  };
 }

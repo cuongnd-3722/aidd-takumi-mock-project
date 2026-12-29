@@ -150,3 +150,18 @@ export function formatCampaignMoment(iso: string): {
     date: `${parts.day}/${parts.month}`,
   };
 }
+
+export function mergeFeed<T extends { id: string }>(
+  current: { kudos: T[]; nextCursor: string | null },
+  fresh: { kudos: T[]; nextCursor: string | null },
+): { kudos: T[]; nextCursor: string | null } {
+  if (fresh.kudos.length === 0 || current.kudos.length <= fresh.kudos.length) {
+    return fresh;
+  }
+  const updated = new Map(fresh.kudos.map((kudo) => [kudo.id, kudo]));
+  const known = new Set(current.kudos.map((kudo) => kudo.id));
+  return {
+    kudos: [...fresh.kudos.filter((kudo) => !known.has(kudo.id)), ...current.kudos.map((kudo) => updated.get(kudo.id) ?? kudo)],
+    nextCursor: current.nextCursor,
+  };
+}

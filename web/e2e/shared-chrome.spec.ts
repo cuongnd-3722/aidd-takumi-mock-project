@@ -93,7 +93,8 @@ test("account menu offers Profile and Logout, and closes on outside click", asyn
 
   await page.getByRole("button", { name: "Tài khoản" }).click();
   await menu.getByRole("menuitem", { name: "Profile" }).click();
-  await expect(page.getByRole("status")).toHaveText("Sắp ra mắt");
+  await expect(page).toHaveURL(/\/profile$/);
+  await expect(menu).toBeHidden();
 });
 
 test("logout ends the session and returns to login", async ({

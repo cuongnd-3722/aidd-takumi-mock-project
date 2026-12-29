@@ -29,9 +29,11 @@ type Supabase = Awaited<ReturnType<typeof requireSession>>;
 export type BoardKudo = KudoView & { imageUrls: string[] };
 export type FeedPage = { kudos: BoardKudo[]; nextCursor: string | null };
 export type Department = { id: number; code: string };
+export type ProfileScope = { tab: "received"; id: string } | { tab: "sent" };
 export type ProfilePreview = {
   id: string;
   name: string;
+  avatarUrl: string | null;
   departmentCode: string | null;
   stats: ProfileStatsView;
 };
@@ -93,7 +95,30 @@ export async function getFeedPage(
   cursorValue: string | null,
 ): Promise<FeedPage> {
   const supabase = await requireSession();
-  let query = publicKudos(supabase, filters);
+  return pageOf(supabase, publicKudos(supabase, filters), cursorValue);
+}
+
+export async function getProfileKudos(scope: ProfileScope, cursorValue: string | null): Promise<FeedPage> {
+  const supabase = await requireSession();
+  const all = supabase.from("kudos_feed").select("*");
+  const query = scope.tab === "sent" ? all.is("is_mine", true) : all.eq("recipient_id", scope.id).eq("status", "public");
+  return pageOf(supabase, query, cursorValue);
+}
+
+export async function countProfileKudos(scope: ProfileScope): Promise<number> {
+  const supabase = await requireSession();
+  const all = supabase.from("kudos_feed").select("id", { count: "exact", head: true });
+  const { count, error } = await (scope.tab === "sent"
+    ? all.is("is_mine", true)
+    : all.eq("recipient_id", scope.id).eq("status", "public"));
+  if (error) {
+    throw new Error(`Could not count kudos: ${error.message}`);
+  }
+  return count ?? 0;
+}
+
+async function pageOf(supabase: Supabase, base: ReturnType<typeof publicKudos>, cursorValue: string | null): Promise<FeedPage> {
+  let query = base;
   const cursor = decodeCursor(cursorValue);
   if (cursor) {
     query = query.or(
@@ -164,7 +189,7 @@ export async function getProfilePreview(
   const [{ data, error }, stats] = await Promise.all([
     supabase
       .from("profiles")
-      .select("id, full_name, departments(code)")
+      .select("id, full_name, avatar_url, departments(code)")
       .eq("id", id)
       .maybeSingle(),
     statsOf(supabase, id),
@@ -178,11 +203,13 @@ export async function getProfilePreview(
   const row = data as unknown as {
     id: string;
     full_name: string;
+    avatar_url: string | null;
     departments: { code: string } | null;
   };
   return {
     id: row.id,
     name: row.full_name,
+    avatarUrl: row.avatar_url,
     departmentCode: row.departments?.code ?? null,
     stats,
   };

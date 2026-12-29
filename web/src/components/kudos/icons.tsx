@@ -68,3 +68,19 @@ export function QuoteIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+export function SaveIcon({ className }: IconProps) {
+  return (
+    <svg {...BASE} className={className}>
+      <path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6" />
+    </svg>
+  );
+}
+
+export function PenIcon({ className }: IconProps) {
+  return (
+    <svg {...BASE} className={className}>
+      <path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3" />
+    </svg>
+  );
+}

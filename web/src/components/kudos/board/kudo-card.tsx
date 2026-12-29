@@ -2,7 +2,10 @@
 
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components/ui/icon";
+import { canEditKudo } from "@/lib/profile";
 import type { BoardKudo } from "@/server/kudos";
+import { PenIcon } from "../icons";
+import { useKudosUi } from "../kudos-ui-provider";
 import { useBoard } from "./board-provider";
 import {
   CopyLinkButton,
@@ -17,6 +20,7 @@ type KudoCardProps = {
   kudo: BoardKudo;
   density: "highlight" | "feed";
   active?: boolean;
+  editable?: boolean;
   onPickHashtag(id: number): void;
 };
 
@@ -24,8 +28,10 @@ export function KudoCard({
   kudo,
   density,
   active,
+  editable = false,
   onPickHashtag,
 }: KudoCardProps) {
+  const { openEditKudo } = useKudosUi();
   const t = useTranslations("kudos.board");
   const { openKudo } = useBoard();
   const highlight = density === "highlight";
@@ -34,8 +40,13 @@ export function KudoCard({
       aria-label={kudo.title}
       aria-current={active ? "true" : undefined}
       data-kudo={kudo.id}
-      className={`flex flex-col gap-4 bg-[#fff8e1] text-ink ${highlight ? "h-full rounded-2xl border-4 border-gold p-5 sm:p-6" : "rounded-3xl p-6 sm:p-10"}`}
+      className={`relative flex flex-col gap-4 bg-[#fff8e1] text-ink ${highlight ? "h-full rounded-2xl border-4 border-gold p-5 sm:p-6" : "rounded-3xl p-6 sm:p-10"}`}
     >
+      {kudo.status === "spam" ? (
+        <p className="absolute top-6 right-0 rounded-l bg-[#f17c00] px-3 py-1 text-base leading-6 font-bold text-white sm:top-10">
+          {t("spam")}
+        </p>
+      ) : null}
       <People kudo={kudo} />
       <hr className="border-gold" />
       <p className="text-base leading-6 font-bold tracking-[0.5px] text-[#999]">
@@ -67,7 +78,17 @@ export function KudoCard({
       <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
         <HeartButton kudo={kudo} />
         <div className="flex items-center gap-2">
-          <CopyLinkButton id={kudo.id} />
+          {editable && canEditKudo(kudo) ? (
+            <button
+              type="button"
+              onClick={() => openEditKudo(kudo)}
+              className={FOOT_BUTTON}
+            >
+              {t("edit")}
+              <PenIcon />
+            </button>
+          ) : null}
+          {kudo.status === "public" ? <CopyLinkButton id={kudo.id} /> : null}
           {highlight ? (
             <button
               type="button"

@@ -3,20 +3,32 @@
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useId, useRef, useState, useTransition, type ReactNode } from "react";
-import { removeKudoImageAction, sendKudoAction, type PersonOption } from "@/app/(protected)/kudos/actions";
+import { removeKudoImageAction, sendKudoAction, updateKudoAction, type PersonOption } from "@/app/(protected)/kudos/actions";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
 import { useComingSoon } from "@/hooks/use-coming-soon";
 import { useToast } from "@/hooks/use-toast";
 import { alertFor, invalidFields, type SendError } from "@/lib/kudo-form";
+import { removedPaths, sameMembers } from "@/lib/profile";
 import type { Hashtag } from "@/server/content";
+import type { BoardKudo } from "@/server/kudos";
 import { HashtagField } from "./hashtag-field";
-import { CloseIcon, SendIcon } from "./icons";
+import { CloseIcon, SaveIcon, SendIcon } from "./icons";
 import { ImageField, type KudoImage } from "./image-field";
 import { KudoEditor, type KudoBody } from "./kudo-editor";
 import { RecipientField } from "./recipient-field";
 
-type WriteKudoModalProps = { open: boolean; onClose(): void; hashtags: Hashtag[]; initialRecipient: PersonOption | null };
+type WriteKudoModalProps = {
+  open: boolean;
+  onClose(): void;
+  hashtags: Hashtag[];
+  initialRecipient: PersonOption | null;
+  editing?: BoardKudo | null;
+  onSaved?(id: string): void;
+};
+
+const LOCKED =
+  "h-14 w-full min-w-0 cursor-not-allowed rounded-lg border border-gold-line bg-[#efe9d2] px-6 text-base leading-6 font-bold tracking-[0.15px] text-[#666] focus-visible:outline-2 focus-visible:outline-gold-line sm:flex-1";
 
 const INPUT =
   "h-14 w-full rounded-lg border bg-white px-6 text-base leading-6 font-bold tracking-[0.15px] text-ink placeholder:text-[#999] focus-visible:outline-2 focus-visible:outline-gold-line";
@@ -37,7 +49,7 @@ function Row({ label, labelId, required, children }: { label: string; labelId?: 
   );
 }
 
-export function WriteKudoModal({ open, onClose, hashtags, initialRecipient }: WriteKudoModalProps) {
+export function WriteKudoModal({ open, onClose, hashtags, initialRecipient, editing = null, onSaved }: WriteKudoModalProps) {
   const t = useTranslations("kudos.write");
   const router = useRouter();
   const toast = useToast();
@@ -46,30 +58,50 @@ export function WriteKudoModal({ open, onClose, hashtags, initialRecipient }: Wr
   const discarded = useRef(false);
 
   const [recipient, setRecipient] = useState<PersonOption | null>(initialRecipient);
-  const [title, setTitle] = useState("");
-  const [body, setBody] = useState<KudoBody>({ html: "", text: "" });
-  const [hashtagIds, setHashtagIds] = useState<number[]>([]);
-  const [images, setImages] = useState<KudoImage[]>([]);
-  const [isAnonymous, setIsAnonymous] = useState(false);
-  const [nickname, setNickname] = useState("");
+  const [title, setTitle] = useState(editing?.title ?? "");
+  const [body, setBody] = useState<KudoBody>({ html: editing?.bodyHtml ?? "", text: editing?.bodyText ?? "" });
+  const [hashtagIds, setHashtagIds] = useState<number[]>(() => editing?.hashtags.map((tag) => tag.id) ?? []);
+  const [images, setImages] = useState<KudoImage[]>(
+    () =>
+      editing?.imagePaths.map((path, index) => ({
+        key: path,
+        name: t("imageName", { index: index + 1 }),
+        preview: editing.imageUrls[index],
+        path,
+        kept: true,
+      })) ?? [],
+  );
+  const [isAnonymous, setIsAnonymous] = useState(editing?.isAnonymous ?? false);
+  const [nickname, setNickname] = useState(editing?.isAnonymous ? editing.sender.name : "");
   const [tried, setTried] = useState(false);
   const [sendError, setSendError] = useState<SendError | null>(null);
   const [pending, startTransition] = useTransition();
 
   const missing = invalidFields({
-    recipientId: recipient?.id ?? null,
+    recipientId: editing ? editing.recipient.id : (recipient?.id ?? null),
     title,
     bodyText: body.text,
     hashtagIds,
     imageCount: images.length,
-    isAnonymous,
+    isAnonymous: editing ? false : isAnonymous,
     nickname,
   });
   const uploading = images.some((image) => image.path === null);
   const unavailable = missing.length > 0 || uploading || pending;
   const bad = (field: (typeof missing)[number]) => tried && missing.includes(field);
 
-  const dirty = Boolean(recipient || title || body.text.trim() || hashtagIds.length || images.length || isAnonymous);
+  const dirty = editing
+    ? title !== editing.title ||
+      body.html !== editing.bodyHtml ||
+      !sameMembers(
+        hashtagIds,
+        editing.hashtags.map((tag) => tag.id),
+      ) ||
+      !sameMembers(
+        images.map((image) => image.key),
+        editing.imagePaths,
+      )
+    : Boolean(recipient || title || body.text.trim() || hashtagIds.length || images.length || isAnonymous);
 
   const cancel = () => {
     if (pending) {
@@ -77,7 +109,7 @@ export function WriteKudoModal({ open, onClose, hashtags, initialRecipient }: Wr
     }
     discarded.current = true;
     for (const image of images) {
-      if (image.path) {
+      if (image.path && !image.kept) {
         void removeKudoImageAction(image.path);
       }
     }
@@ -94,18 +126,21 @@ export function WriteKudoModal({ open, onClose, hashtags, initialRecipient }: Wr
     }
     setSendError(null);
     startTransition(async () => {
-      const result = await sendKudoAction({
-        recipientId: recipient!.id,
-        title,
-        bodyHtml: body.html,
-        hashtagIds,
-        imagePaths: images.map((image) => image.path!),
-        isAnonymous,
-        nickname,
-      }).catch(() => ({ ok: false as const, error: "unknown" as const }));
+      const content = { title, bodyHtml: body.html, hashtagIds, imagePaths: images.map((image) => image.path!) };
+      const result = await (
+        editing
+          ? updateKudoAction({ id: editing.id, ...content })
+          : sendKudoAction({ recipientId: recipient!.id, ...content, isAnonymous, nickname })
+      ).catch(() => ({ ok: false as const, error: "unknown" as const }));
       if (result.ok) {
+        for (const path of editing ? removedPaths(editing.imagePaths, content.imagePaths) : []) {
+          void removeKudoImageAction(path);
+        }
+        if (editing) {
+          onSaved?.(editing.id);
+        }
         onClose();
-        toast.show(t("sent"));
+        toast.show(t(editing ? "saved" : "sent"));
         router.refresh();
       } else {
         setSendError(result.error);
@@ -114,7 +149,7 @@ export function WriteKudoModal({ open, onClose, hashtags, initialRecipient }: Wr
   };
 
   const problem = tried ? alertFor(missing, body.text) : null;
-  const alert = problem === "missing" ? t("missing") : problem ? t(`errors.${problem}`) : sendError ? t(`errors.${sendError}`) : null;
+  const alert = problem === "missing" ? t("missing") : problem ? t(`errors.${problem}`) : sendError ? t(editing && sendError === "unknown" ? "errors.saveFailed" : `errors.${sendError}`) : null;
 
   const dismiss = () => {
     if (!dirty) {
@@ -123,7 +158,7 @@ export function WriteKudoModal({ open, onClose, hashtags, initialRecipient }: Wr
   };
 
   return (
-    <Modal open={open} onClose={dismiss} title={t("title")} tone="light" hideClose>
+    <Modal open={open} onClose={dismiss} title={t(editing ? "editTitle" : "title")} tone="light" hideClose>
       <form
         noValidate
         className="flex flex-col gap-8"
@@ -133,14 +168,18 @@ export function WriteKudoModal({ open, onClose, hashtags, initialRecipient }: Wr
         }}
       >
         <Row label={t("recipient")} labelId={ids.recipient} required>
-          <RecipientField
-            value={recipient}
-            onChange={setRecipient}
-            invalid={bad("recipient")}
-            labelledBy={ids.recipient}
-            placeholder={t("recipientPlaceholder")}
-            emptyText={t("noPeople")}
-          />
+          {editing ? (
+            <input aria-labelledby={ids.recipient} readOnly value={editing.recipient.name} className={LOCKED} />
+          ) : (
+            <RecipientField
+              value={recipient}
+              onChange={setRecipient}
+              invalid={bad("recipient")}
+              labelledBy={ids.recipient}
+              placeholder={t("recipientPlaceholder")}
+              emptyText={t("noPeople")}
+            />
+          )}
         </Row>
         <Row label={t("kudoTitle")} labelId={ids.title} required>
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -158,6 +197,7 @@ export function WriteKudoModal({ open, onClose, hashtags, initialRecipient }: Wr
           </div>
         </Row>
         <KudoEditor
+          initialHtml={editing?.bodyHtml}
           onChange={setBody}
           invalid={bad("body")}
           describedBy={ids.alert}
@@ -220,8 +260,9 @@ export function WriteKudoModal({ open, onClose, hashtags, initialRecipient }: Wr
             <input
               type="checkbox"
               checked={isAnonymous}
+              disabled={Boolean(editing)}
               onChange={(event) => setIsAnonymous(event.target.checked)}
-              className="size-6 shrink-0 cursor-pointer appearance-none rounded border border-gold-line bg-white bg-clip-content p-[3px] checked:bg-gold-line focus-visible:outline-2 focus-visible:outline-ink"
+              className="size-6 shrink-0 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 appearance-none rounded border border-gold-line bg-white bg-clip-content p-[3px] checked:bg-gold-line focus-visible:outline-2 focus-visible:outline-ink"
             />
             {t("anonymous")}
           </label>
@@ -232,10 +273,11 @@ export function WriteKudoModal({ open, onClose, hashtags, initialRecipient }: Wr
                 aria-required="true"
                 aria-invalid={bad("nickname")}
                 value={nickname}
+                readOnly={Boolean(editing)}
                 maxLength={50}
                 placeholder={t("nicknamePlaceholder")}
                 onChange={(event) => setNickname(event.target.value)}
-                className={`${INPUT} min-w-0 sm:flex-1 ${bad("nickname") ? "border-danger" : "border-gold-line"}`}
+                className={editing ? LOCKED : `${INPUT} min-w-0 sm:flex-1 ${bad("nickname") ? "border-danger" : "border-gold-line"}`}
               />
             </Row>
           ) : null}
@@ -251,8 +293,8 @@ export function WriteKudoModal({ open, onClose, hashtags, initialRecipient }: Wr
             <CloseIcon />
           </Button>
           <Button type="submit" size="lg" aria-disabled={unavailable} className="min-w-0 flex-1">
-            {pending ? t("sending") : t("send")}
-            <SendIcon />
+            {editing ? t(pending ? "saving" : "save") : t(pending ? "sending" : "send")}
+            {editing ? <SaveIcon /> : <SendIcon />}
           </Button>
         </div>
       </form>

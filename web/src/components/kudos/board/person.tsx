@@ -157,7 +157,9 @@ export function Person({ person, role, anonymous = false }: PersonProps) {
       className="flex min-w-0 flex-1 flex-col items-center gap-2 text-center"
     >
       {known ? (
-        <Avatar name={person.name} src={person.avatarUrl} size={64} />
+        <Link href={`/profile/${known.id}`} tabIndex={-1} aria-hidden="true" className="rounded-full">
+          <Avatar name={person.name} src={person.avatarUrl} size={64} />
+        </Link>
       ) : (
         <AnonymousAvatar size={64} />
       )}

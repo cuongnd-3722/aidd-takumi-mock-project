@@ -18,6 +18,7 @@ import type { SpotlightData } from "@/lib/spotlight-layout";
 import {
   getFeedPage,
   getKudo,
+  getProfileKudos,
   getProfilePreview,
   getSpotlight,
   type BoardKudo,
@@ -170,16 +171,80 @@ function isSendInput(input: unknown): input is SendKudoInput {
   );
 }
 
+function bodyOf(bodyHtml: string): { html: string; text: string } | null {
+  if (bodyHtml.length > BODY_HTML_MAX) {
+    return null;
+  }
+  const body = prepareKudoBody(bodyHtml);
+  return body.html.length > BODY_HTML_MAX ? null : body;
+}
+
+function failed(action: string, message: string): SendResult {
+  const known = sendErrorOf(message);
+  if (known === "unknown") {
+    console.error(`${action} failed:`, message);
+  }
+  return { ok: false, error: known };
+}
+
+export type UpdateKudoInput = Pick<SendKudoInput, "title" | "bodyHtml" | "hashtagIds" | "imagePaths"> & { id: string };
+
+export async function updateKudoAction(input: unknown): Promise<SendResult> {
+  const supabase = await requireSession();
+  const draft = { recipientId: "", isAnonymous: false, nickname: "", ...(input as object | null) };
+  if (!isSendInput(draft) || !("id" in draft) || typeof draft.id !== "string" || !isKudoId(draft.id)) {
+    return { ok: false, error: "unknown" };
+  }
+  const body = bodyOf(draft.bodyHtml);
+  if (!body) {
+    return { ok: false, error: "bodyFormat" };
+  }
+  const [invalid] = invalidFields({
+    recipientId: draft.id,
+    title: draft.title,
+    bodyText: body.text,
+    hashtagIds: draft.hashtagIds,
+    imageCount: draft.imagePaths.length,
+    isAnonymous: false,
+    nickname: "",
+  });
+  if (invalid) {
+    return { ok: false, error: invalid };
+  }
+  const { error } = await supabase.rpc("update_kudo", {
+    p_id: draft.id,
+    p_title: draft.title,
+    p_body_html: body.html,
+    p_body_text: body.text,
+    p_hashtag_ids: draft.hashtagIds,
+    p_image_paths: draft.imagePaths,
+  });
+  if (error) {
+    return failed("updateKudoAction", error.message);
+  }
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function loadProfileKudosAction(tab: unknown, id: unknown, cursor: unknown): Promise<FeedPage> {
+  const from = typeof cursor === "string" ? cursor : null;
+  if (tab === "sent") {
+    return getProfileKudos({ tab: "sent" }, from);
+  }
+  if (typeof id === "string" && isKudoId(id)) {
+    return getProfileKudos({ tab: "received", id }, from);
+  }
+  await requireSession();
+  return { kudos: [], nextCursor: null };
+}
+
 export async function sendKudoAction(input: unknown): Promise<SendResult> {
   const supabase = await requireSession();
   if (!isSendInput(input)) {
     return { ok: false, error: "unknown" };
   }
-  if (input.bodyHtml.length > BODY_HTML_MAX) {
-    return { ok: false, error: "bodyFormat" };
-  }
-  const body = prepareKudoBody(input.bodyHtml);
-  if (body.html.length > BODY_HTML_MAX) {
+  const body = bodyOf(input.bodyHtml);
+  if (!body) {
     return { ok: false, error: "bodyFormat" };
   }
   const [invalid] = invalidFields({
@@ -205,11 +270,7 @@ export async function sendKudoAction(input: unknown): Promise<SendResult> {
     p_nickname: input.isAnonymous ? input.nickname : null,
   });
   if (error) {
-    const known = sendErrorOf(error.message);
-    if (known === "unknown") {
-      console.error("sendKudoAction failed:", error.message);
-    }
-    return { ok: false, error: known };
+    return failed("sendKudoAction", error.message);
   }
   revalidatePath("/", "layout");
   return { ok: true };

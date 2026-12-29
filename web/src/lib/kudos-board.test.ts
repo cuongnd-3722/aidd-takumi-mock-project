@@ -12,6 +12,7 @@ import {
   stepIndex,
   toggledHeart,
   toggleFilter,
+  mergeFeed,
 } from "./kudos-board";
 
 const ID = "20000000-0000-4000-8000-000000000001";
@@ -235,5 +236,32 @@ describe("formatCampaignMoment", () => {
       time: "23:59",
       date: "21/12",
     });
+  });
+});
+
+describe("mergeFeed", () => {
+  const item = (id: string, text = "old") => ({ id, text });
+
+  it("takes the fresh first page when nothing more was loaded", () => {
+    const fresh = { kudos: [item("c", "new"), item("a", "new")], nextCursor: "x" };
+    expect(mergeFeed({ kudos: [item("a"), item("b")], nextCursor: "y" }, fresh)).toEqual(fresh);
+  });
+
+  it("keeps loaded pages, refreshes known items and puts new ones first", () => {
+    const current = { kudos: [item("a"), item("b"), item("c")], nextCursor: "after-c" };
+    const fresh = { kudos: [item("n", "new"), item("a", "new")], nextCursor: "after-a" };
+    expect(mergeFeed(current, fresh)).toEqual({
+      kudos: [item("n", "new"), item("a", "new"), item("b"), item("c")],
+      nextCursor: "after-c",
+    });
+  });
+
+  it("keeps the end of the list when everything was loaded", () => {
+    const current = { kudos: [item("a"), item("b"), item("c")], nextCursor: null };
+    expect(mergeFeed(current, { kudos: [item("a")], nextCursor: "after-a" }).nextCursor).toBeNull();
+  });
+
+  it("handles an empty fresh page", () => {
+    expect(mergeFeed({ kudos: [item("a")], nextCursor: null }, { kudos: [], nextCursor: null })).toEqual({ kudos: [], nextCursor: null });
   });
 });
