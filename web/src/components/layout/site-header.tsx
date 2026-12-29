@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components/ui/icon";
 import { useComingSoon } from "@/hooks/use-coming-soon";
-import { AccountMenu } from "./account-menu";
+import { AccountMenu, type Account } from "./account-menu";
 import { LanguageSwitcher } from "./language-switcher";
 import { Logo } from "./logo";
 
@@ -14,7 +14,10 @@ const NAV_ITEM =
 const NAV_IDLE = "rounded border-transparent hover:bg-gold/10";
 const NAV_ACTIVE = "border-gold text-gold text-glow";
 
-export function SiteHeader({ variant }: { variant: "login" | "app" }) {
+type SiteHeaderProps = { variant: "login" } | { variant: "app"; account: Account };
+
+export function SiteHeader(props: SiteHeaderProps) {
+  const { variant } = props;
   const t = useTranslations("common");
   const pathname = usePathname();
   const { show } = useComingSoon();
@@ -69,7 +72,7 @@ export function SiteHeader({ variant }: { variant: "login" | "app" }) {
             </button>
           ) : null}
           <LanguageSwitcher />
-          {isApp ? <AccountMenu /> : null}
+          {props.variant === "app" ? <AccountMenu account={props.account} /> : null}
         </div>
       </div>
       {isApp ? (

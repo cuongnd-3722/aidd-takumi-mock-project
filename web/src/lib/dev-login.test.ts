@@ -29,4 +29,15 @@ describe("devLogin", () => {
     expect(devLogin({ ...env, DEV_LOGIN_EMAIL: undefined })).toBeNull();
     expect(devLogin({ ...env, DEV_LOGIN_PASSWORD: "" })).toBeNull();
   });
+
+  it("signs in as another sample user when asked", () => {
+    expect(devLogin(env, "sunner07@example.com")).toEqual({ email: "sunner07@example.com", password: "local-only" });
+  });
+
+  it.each(["someone@sun-asterisk.com", "sunner07@example.com.evil.test", "not-an-email", ""])(
+    "ignores a requested user that is not a sample user (%s)",
+    (requested) => {
+      expect(devLogin(env, requested)).toEqual({ email: "dev.sunner@example.com", password: "local-only" });
+    },
+  );
 });

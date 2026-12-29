@@ -24,6 +24,8 @@ export default defineConfig({
     env: {
       SUPABASE_URL: supabase.url,
       SUPABASE_PUBLISHABLE_KEY: supabase.publishableKey,
+      DEV_LOGIN_EMAIL: "",
+      DEV_LOGIN_PASSWORD: "",
     },
   },
 });

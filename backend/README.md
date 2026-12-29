@@ -25,7 +25,7 @@ Authorized redirect URI on Google: `http://127.0.0.1:54321/auth/v1/callback`.
 | `npm start` | Start the stack; applies migrations and the seed on first start |
 | `npm run status` | Print the API URL and keys (copy the URL and publishable key into `web/.env.local`) |
 | `npm run reset` | Drop the local database, re-apply migrations and `supabase/seed.sql` |
-| `npm run dev-user` | Create (or re-key) a local dev user and write `DEV_LOGIN_*` into `web/.env.local`, for signing in without Google |
+| `npm run dev-user` | Give the 30 seeded sample people (`sunner01`–`sunner30@example.com`, `sunner01` is the admin) a fresh shared password and write `DEV_LOGIN_*` into `web/.env.local`, for signing in without Google. Run it again after every `npm run reset` |
 | `npm stop` | Stop the stack |
 
 Restart the stack after changing `.env` or `supabase/config.jsonc`.

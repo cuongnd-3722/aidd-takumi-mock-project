@@ -150,3 +150,15 @@ test("pages load without console errors", async ({ page }) => {
   await expect(page.locator("#mvp").getByRole("heading")).toBeInViewport();
   expect(errors).toEqual([]);
 });
+
+for (const [session, name] of [
+  ["shared", "E2E Sunner"],
+  ["second", "E2E Second"],
+] as const) {
+  test(`the account menu shows who is signed in (${name})`, async ({ page, context, baseURL }) => {
+    await signInForE2e(context, baseURL!, session);
+    await page.goto("/");
+    await page.getByRole("button", { name: "Tài khoản" }).click();
+    await expect(page.getByRole("menu").getByText(name)).toBeVisible();
+  });
+}

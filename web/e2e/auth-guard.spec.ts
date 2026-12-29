@@ -131,3 +131,34 @@ test("the development sign-in does not exist unless a dev user is configured", a
   const response = await request.get("/auth/dev-login", { maxRedirects: 0 });
   expect(response.status()).toBe(404);
 });
+
+test("each signed-in person gets their own profile and cannot promote themselves", async ({ request }) => {
+  const { url, publishableKey } = localSupabase();
+  const sessions = readSessions();
+  const profileOf = async (session: "shared" | "second" | "admin") => {
+    const token = JSON.parse(
+      Buffer.from(sessions[session].map((cookie) => cookie.value).join("").replace(/^base64-/, ""), "base64url").toString(),
+    ).access_token;
+    const headers = { apikey: publishableKey, Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
+    const response = await request.post(`${url}/rest/v1/rpc/my_profile`, { headers, data: {} });
+    const [profile] = (await response.json()) as { id: string; email: string; role: string; last_login_at: string | null }[];
+    return { profile, headers };
+  };
+
+  const user = await profileOf("shared");
+  const second = await profileOf("second");
+  const admin = await profileOf("admin");
+  expect([user.profile.email, second.profile.email, admin.profile.email]).toEqual([
+    "e2e.sunner@example.com",
+    "e2e.second@example.com",
+    "e2e.admin@example.com",
+  ]);
+  expect([user.profile.role, second.profile.role, admin.profile.role]).toEqual(["user", "user", "admin"]);
+
+  const promote = await request.patch(`${url}/rest/v1/profiles?id=eq.${user.profile.id}`, {
+    headers: user.headers,
+    data: { role: "admin" },
+  });
+  expect(promote.status()).toBe(403);
+  expect((await profileOf("shared")).profile.role).toBe("user");
+});

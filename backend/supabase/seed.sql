@@ -1,1 +1,71 @@
--- Local-only sample data goes here. Award and event content ships in migrations.
+-- Local-only sample people. They have no usable password until `npm run dev-user` sets one.
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, confirmation_token, recovery_token, email_change, email_change_token_new, raw_app_meta_data, raw_user_meta_data, created_at, updated_at) values
+  ('10000000-0000-4000-8000-000000000001', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner01@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Nguyễn Minh Anh"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000002', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner02@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Trần Quốc Bảo"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000003', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner03@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Lê Thu Hà"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000004', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner04@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Phạm Đức Huy"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000005', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner05@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Hoàng Lan Chi"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000006', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner06@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Vũ Thành Long"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000007', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner07@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Đặng Ngọc Mai"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000008', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner08@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Bùi Gia Khánh"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000009', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner09@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Đỗ Hải Yến"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000010', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner10@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Ngô Tuấn Kiệt"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000011', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner11@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Dương Thuỳ Linh"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000012', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner12@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Lý Hoàng Nam"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000013', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner13@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Trịnh Phương Thảo"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000014', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner14@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Mai Xuân Trường"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000015', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner15@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Đinh Khánh Vy"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000016', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner16@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Phan Văn Sơn"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000017', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner17@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Hồ Bảo Ngọc"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000018', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner18@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Tạ Quang Vinh"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000019', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner19@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Cao Thị Hương"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000020', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner20@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Lương Đình Phúc"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000021', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner21@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Võ Minh Châu"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000022', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner22@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Châu Nhật Tân"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000023', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner23@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Kiều Diễm My"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000024', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner24@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Tô Hữu Đạt"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000025', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner25@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Quách Thanh Tâm"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000026', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner26@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Lâm Gia Hân"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000027', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner27@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Thái Anh Tuấn"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000028', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner28@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"La Bích Phượng"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000029', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner29@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Doãn Trung Hiếu"}', now(), now()),
+  ('10000000-0000-4000-8000-000000000030', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'sunner30@example.com', '', now(), '', '', '', '', '{"provider":"email","providers":["email"]}', '{"full_name":"Từ Mỹ Duyên"}', now(), now());
+
+update public.profiles p
+set department_id = d.id
+from (values
+  ('10000000-0000-4000-8000-000000000001', 'CEVC1'),
+  ('10000000-0000-4000-8000-000000000002', 'CEVC1'),
+  ('10000000-0000-4000-8000-000000000003', 'CEVC1 - DSV'),
+  ('10000000-0000-4000-8000-000000000004', 'CEVC2'),
+  ('10000000-0000-4000-8000-000000000005', 'CEVC2'),
+  ('10000000-0000-4000-8000-000000000006', 'CEVC2 - System'),
+  ('10000000-0000-4000-8000-000000000007', 'CEVC3'),
+  ('10000000-0000-4000-8000-000000000008', 'CEVC3'),
+  ('10000000-0000-4000-8000-000000000009', 'CEVC4'),
+  ('10000000-0000-4000-8000-000000000010', 'CEVC4'),
+  ('10000000-0000-4000-8000-000000000011', 'OPDC - HRD - C&C'),
+  ('10000000-0000-4000-8000-000000000012', 'OPDC - HRD - C&C'),
+  ('10000000-0000-4000-8000-000000000013', 'OPDC - HRF'),
+  ('10000000-0000-4000-8000-000000000014', 'STVC - R&D'),
+  ('10000000-0000-4000-8000-000000000015', 'STVC - R&D'),
+  ('10000000-0000-4000-8000-000000000016', 'STVC - Infra'),
+  ('10000000-0000-4000-8000-000000000017', 'FCOV - F&A'),
+  ('10000000-0000-4000-8000-000000000018', 'FCOV - GA'),
+  ('10000000-0000-4000-8000-000000000019', 'GEU - HUST'),
+  ('10000000-0000-4000-8000-000000000020', 'GEU - UET'),
+  ('10000000-0000-4000-8000-000000000021', 'CEVEC'),
+  ('10000000-0000-4000-8000-000000000022', 'CEVEC - GSD'),
+  ('10000000-0000-4000-8000-000000000023', 'PAO'),
+  ('10000000-0000-4000-8000-000000000024', 'PAO - PEC'),
+  ('10000000-0000-4000-8000-000000000025', 'CPV'),
+  ('10000000-0000-4000-8000-000000000026', 'BDV'),
+  ('10000000-0000-4000-8000-000000000027', 'IAV'),
+  ('10000000-0000-4000-8000-000000000028', 'SPD'),
+  ('10000000-0000-4000-8000-000000000029', 'CTO'),
+  ('10000000-0000-4000-8000-000000000030', 'CEVC1 - AIE')
+) as s (id, code)
+join public.departments d on d.code = s.code
+where p.id = s.id::uuid;
+
+update public.profiles set role = 'admin' where id = '10000000-0000-4000-8000-000000000001';

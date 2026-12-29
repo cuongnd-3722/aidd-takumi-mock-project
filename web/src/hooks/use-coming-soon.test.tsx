@@ -1,62 +1,23 @@
-import { act, renderHook } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { ComingSoonProvider, useComingSoon } from "./use-coming-soon";
+import { act, cleanup, renderHook } from "@testing-library/react";
+import { NextIntlClientProvider } from "next-intl";
+import type { ReactNode } from "react";
+import { afterEach, describe, expect, it } from "vitest";
+import { useComingSoon } from "./use-coming-soon";
+import { ToastProvider, useToast } from "./use-toast";
+
+const wrapper = ({ children }: { children: ReactNode }) => (
+  <NextIntlClientProvider locale="vi" messages={{ common: { comingSoon: "Sắp ra mắt" } }}>
+    <ToastProvider>{children}</ToastProvider>
+  </NextIntlClientProvider>
+);
 
 describe("useComingSoon", () => {
-  beforeEach(() => {
-    vi.useFakeTimers();
-  });
-  afterEach(() => {
-    vi.useRealTimers();
-  });
+  afterEach(cleanup);
 
-  const render = () => renderHook(() => useComingSoon(), { wrapper: ComingSoonProvider });
-
-  it("is hidden until shown", () => {
-    expect(render().result.current.visible).toBe(false);
-  });
-
-  it("shows the notice and hides it after 3 seconds", () => {
-    const { result } = render();
-    act(() => result.current.show());
-    expect(result.current.visible).toBe(true);
-
-    act(() => {
-      vi.advanceTimersByTime(2999);
-    });
-    expect(result.current.visible).toBe(true);
-
-    act(() => {
-      vi.advanceTimersByTime(1);
-    });
-    expect(result.current.visible).toBe(false);
-  });
-
-  it("restarts the 3 seconds when shown again", () => {
-    const { result } = render();
-    act(() => result.current.show());
-    act(() => {
-      vi.advanceTimersByTime(2000);
-    });
-    act(() => result.current.show());
-    act(() => {
-      vi.advanceTimersByTime(2000);
-    });
-    expect(result.current.visible).toBe(true);
-    act(() => {
-      vi.advanceTimersByTime(1000);
-    });
-    expect(result.current.visible).toBe(false);
-  });
-
-  it("clears its timer on unmount", () => {
-    const { result, unmount } = render();
-    act(() => result.current.show());
-    unmount();
-    expect(vi.getTimerCount()).toBe(0);
-  });
-
-  it("throws a clear error when used outside the provider", () => {
-    expect(() => renderHook(() => useComingSoon())).toThrow(/ComingSoonProvider/);
+  it("shows the translated notice as a toast", () => {
+    const { result } = renderHook(() => ({ comingSoon: useComingSoon(), toast: useToast() }), { wrapper });
+    expect(result.current.toast.message).toBeNull();
+    act(() => result.current.comingSoon.show());
+    expect(result.current.toast.message).toBe("Sắp ra mắt");
   });
 });

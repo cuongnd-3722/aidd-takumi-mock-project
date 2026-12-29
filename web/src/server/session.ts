@@ -1,5 +1,14 @@
-import { redirect } from "next/navigation";
+import { forbidden, redirect } from "next/navigation";
 import { createSupabaseServerClient } from "./supabase";
+
+export type Profile = {
+  id: string;
+  email: string;
+  full_name: string;
+  avatar_url: string | null;
+  department_id: number | null;
+  role: "user" | "admin";
+};
 
 export async function requireSession() {
   const supabase = await createSupabaseServerClient();
@@ -8,4 +17,21 @@ export async function requireSession() {
     redirect("/login");
   }
   return supabase;
+}
+
+export async function getCurrentProfile(): Promise<Profile> {
+  const supabase = await requireSession();
+  const { data, error } = await supabase.rpc("my_profile").single();
+  if (error) {
+    throw new Error(`Could not load the signed-in profile: ${error.message}`);
+  }
+  return data as Profile;
+}
+
+export async function requireAdmin(): Promise<Profile> {
+  const profile = await getCurrentProfile();
+  if (profile.role !== "admin") {
+    forbidden();
+  }
+  return profile;
 }

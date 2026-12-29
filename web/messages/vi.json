@@ -26,7 +26,13 @@
       "skip": "Bỏ qua, tới nội dung chính"
     },
     "loadError": "Không tải được nội dung. Vui lòng thử lại.",
-    "retry": "Thử lại"
+    "retry": "Thử lại",
+    "close": "Đóng",
+    "system": {
+      "notFoundTitle": "NOT FOUND",
+      "forbiddenTitle": "Access Denied",
+      "body": "The resource you’re looking for doesn’t exist\nor has been removed."
+    }
   },
   "login": {
     "intro1": "Bắt đầu hành trình của bạn cùng SAA 2025.",

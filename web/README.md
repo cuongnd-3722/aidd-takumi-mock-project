@@ -36,6 +36,8 @@ Both are read on the server only. The Google OAuth client is configured in Supab
 - `/login` — public; signed-in visitors are sent to `/`.
 - `/` and `/awards` — require sign-in (`src/proxy.ts`, and again in each page). `/awards#<slug>` opens on that award.
 - `/auth/callback` — where Supabase returns after Google sign-in.
-- `/auth/dev-login` — development only: signs in the local dev user created by `npm run dev-user` in `backend/`. 404 otherwise.
+- `/auth/dev-login` — development only: signs in a seeded sample person after `npm run dev-user` in `backend/` (`sunner02` by default; `?as=sunner01@example.com` for the admin, any `sunnerNN@example.com` for someone else). 404 otherwise.
+- `/dev/ui` — development only: samples of the shared modal, side panel, toast, avatar and empty state.
+- The dev server listens on this machine only (`127.0.0.1`), because the development sign-in can reach an admin.
 
 Interface text lives in `messages/vi.json` and `messages/en.json` (same keys, checked by a unit test). Award details, the event time and the venue come from Supabase (`backend/supabase/seed.sql`). The English text is machine-translated and needs review before release.

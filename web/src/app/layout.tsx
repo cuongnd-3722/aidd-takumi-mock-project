@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Montserrat, Montserrat_Alternates } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
-import { ComingSoonToast } from "@/components/ui/coming-soon-toast";
-import { ComingSoonProvider } from "@/hooks/use-coming-soon";
+import { ToastRegion } from "@/components/ui/toast";
+import { ToastProvider } from "@/hooks/use-toast";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -30,10 +30,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html lang={locale} data-scroll-behavior="smooth" className={`${montserrat.variable} ${montserratAlternates.variable} antialiased`}>
       <body className="flex min-h-screen flex-col font-sans">
         <NextIntlClientProvider messages={{ common }}>
-          <ComingSoonProvider>
+          <ToastProvider>
             {children}
-            <ComingSoonToast />
-          </ComingSoonProvider>
+            <ToastRegion />
+          </ToastProvider>
         </NextIntlClientProvider>
       </body>
     </html>

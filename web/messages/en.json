@@ -26,7 +26,13 @@
       "skip": "Skip to main content"
     },
     "loadError": "The content could not be loaded. Please try again.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "close": "Close",
+    "system": {
+      "notFoundTitle": "NOT FOUND",
+      "forbiddenTitle": "Access Denied",
+      "body": "The resource you’re looking for doesn’t exist\nor has been removed."
+    }
   },
   "login": {
     "intro1": "Start your journey with SAA 2025.",
