@@ -69,3 +69,55 @@ join public.departments d on d.code = s.code
 where p.id = s.id::uuid;
 
 update public.profiles set role = 'admin' where id = '10000000-0000-4000-8000-000000000001';
+
+insert into public.campaigns (name, starts_at, ends_at)
+values ('Ngày x2 tim', '2025-12-20 00:00+07', '2025-12-21 00:00+07');
+
+with sample as (
+  select
+    i,
+    ('10000000-0000-4000-8000-' || lpad(((i * 7) % 30 + 1)::text, 12, '0'))::uuid as sender_id,
+    case when i % 3 = 0 then 3 else (i * 11 + 3) % 30 + 1 end as recipient_no
+  from generate_series(1, 80) i
+)
+insert into public.kudos (id, sender_id, recipient_id, title, body_html, body_text, is_anonymous, anonymous_nickname, status, created_at, updated_at)
+select
+  ('20000000-0000-4000-8000-' || lpad(i::text, 12, '0'))::uuid,
+  sender_id,
+  r.recipient_id,
+  (array['IDOL GIỚI TRẺ', 'NGƯỜI TRUYỀN LỬA', 'CHIẾN BINH DEADLINE', 'ĐỒNG ĐỘI TUYỆT VỜI', 'BẬC THẦY GỠ RỐI'])[i % 5 + 1],
+  '<p>' || b.body || '</p>',
+  b.body,
+  i % 7 = 0,
+  case when i % 7 = 0 then (array['Doraemon', 'Anh Hùng Xạ Điêu', 'Người Bí Ẩn'])[(i / 7) % 3 + 1] end,
+  case when i % 26 = 0 then 'spam' else 'public' end,
+  now() - i * interval '5 hours',
+  now() - i * interval '5 hours'
+from sample
+cross join lateral (
+  select ('10000000-0000-4000-8000-' || lpad(
+    (case when recipient_no = (i * 7) % 30 + 1 then recipient_no % 30 + 1 else recipient_no end)::text, 12, '0'))::uuid as recipient_id
+) r
+cross join lateral (
+  select (array[
+    'Cảm ơn bạn đã luôn hỗ trợ cả team trong suốt dự án vừa qua. Nhờ có bạn mà mọi việc trôi chảy hơn rất nhiều!',
+    'Bạn đã không ngại khó, ở lại cùng mọi người xử lý sự cố đến tận khuya. Thật sự rất trân trọng tinh thần ấy.',
+    'Một năm làm việc cùng bạn là một năm mình học được rất nhiều điều. Chúc bạn luôn giữ được ngọn lửa nhiệt huyết.',
+    'Cảm ơn vì những buổi review tận tâm và những góp ý thẳng thắn. Bạn giúp mình tiến bộ từng ngày.'
+  ])[i % 4 + 1] as body
+) b;
+
+insert into public.kudo_hashtags (kudo_id, hashtag_id)
+select distinct k.id, t.id
+from public.kudos k
+cross join lateral (select right(k.id::text, 12)::int as i) n
+join public.hashtags t on t.sort_order in (n.i % 13 + 1, (n.i * 3) % 13 + 1, (n.i * 5 + 2) % 13 + 1);
+
+insert into public.hearts (kudo_id, user_id, weight)
+select k.id, p.id, 1
+from public.kudos k
+cross join lateral (select right(k.id::text, 12)::int as i) n
+join public.profiles p on p.id <> k.sender_id and p.email like 'sunner%@example.com'
+where abs(hashtext(n.i || '-' || p.email)) % 100 < (n.i % 17) * 3;
+
+select public.grant_secret_boxes(id) from public.profiles;

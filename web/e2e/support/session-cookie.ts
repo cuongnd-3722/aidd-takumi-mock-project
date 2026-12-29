@@ -23,3 +23,9 @@ export async function signInForE2e(
     readSessions()[session].map(({ name, value }) => ({ name, value, url: baseURL, sameSite: "Lax" as const })),
   );
 }
+
+export function apiHeaders(session: keyof SessionFile, publishableKey: string): Record<string, string> {
+  const cookie = readSessions()[session].map((part) => part.value).join("");
+  const token = JSON.parse(Buffer.from(cookie.replace(/^base64-/, ""), "base64url").toString()).access_token as string;
+  return { apikey: publishableKey, Authorization: `Bearer ${token}` };
+}
