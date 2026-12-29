@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SAA 2025 web
 
-## Getting Started
+Login, Homepage SAA and the Awards System page of Sun* Annual Awards 2025.
+Next.js App Router, TypeScript, Tailwind, next-intl (VN / EN) and Auth.js with Google sign-in.
 
-First, run the development server:
+## Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Fill `.env.local`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Meaning |
+|---|---|
+| `AUTH_SECRET` | Session signing secret (`npx auth secret`) |
+| `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | Google OAuth client. Redirect URI: `http://localhost:3000/api/auth/callback/google` |
+| `NEXT_PUBLIC_EVENT_START_AT` | Countdown target, ISO-8601 with offset, e.g. `2025-12-26T18:30:00+07:00` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Commands
 
-## Learn More
+| Command | What it does |
+|---|---|
+| `npm run dev` | Dev server on http://localhost:3000 |
+| `npm run lint` / `npm run typecheck` | Static checks |
+| `npm run test` / `npm run test:coverage` | Unit tests (Vitest); coverage bar 90% lines / 80% branches on `src/lib`, `src/hooks` |
+| `npm run test:e2e` | Playwright on port 3100; signs in with a locally minted session cookie, no Google account needed |
+| `VISUAL_OUT=<folder> npx playwright test e2e/visual` | Full-page screenshots at the Figma frame widths, 768 and 375 |
 
-To learn more about Next.js, take a look at the following resources:
+## Routes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `/login` — public; signed-in visitors are sent to `/`.
+- `/` and `/awards` — require sign-in (`src/proxy.ts`). `/awards#<slug>` opens on that award.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Text lives in `messages/vi.json` and `messages/en.json` (same keys, checked by a unit test). The English text is machine-translated and needs review before release.

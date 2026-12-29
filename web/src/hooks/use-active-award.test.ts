@@ -28,6 +28,13 @@ function mountSections() {
   }
 }
 
+function placeSections(tops: Partial<Record<(typeof AWARD_SLUGS)[number], number>>) {
+  for (const slug of AWARD_SLUGS) {
+    const top = tops[slug] ?? 5000;
+    document.getElementById(slug)!.getBoundingClientRect = () => ({ top }) as DOMRect;
+  }
+}
+
 describe("useActiveAward", () => {
   beforeEach(() => {
     observed = [];
@@ -36,6 +43,7 @@ describe("useActiveAward", () => {
     vi.stubGlobal("IntersectionObserver", FakeIntersectionObserver);
     window.scrollTo = vi.fn();
     window.history.replaceState(null, "", "/awards");
+    vi.stubGlobal("innerHeight", 900);
     mountSections();
   });
   afterEach(() => {
@@ -69,22 +77,23 @@ describe("useActiveAward", () => {
     });
   });
 
-  it("follows the award that scrolls into view", () => {
+  it("follows the last award whose top has passed the reading line", () => {
     const { result } = renderHook(() => useActiveAward());
     expect(observed.map((element) => element.id)).toEqual([...AWARD_SLUGS]);
 
-    act(() =>
-      observerCallback!([
-        { isIntersecting: false, target: document.getElementById("top-talent")! },
-        { isIntersecting: true, target: document.getElementById("top-project")! },
-      ]),
-    );
-    expect(result.current.active).toBe("top-project");
+    placeSections({ "top-talent": -900, "top-project": -200, "top-project-leader": 100, "best-manager": 900 });
+    act(() => observerCallback!([]));
+    expect(result.current.active).toBe("top-project-leader");
   });
 
-  it("ignores entries that are leaving the viewport", () => {
+  it("returns to Top Talent when the page is scrolled back to the top", () => {
     const { result } = renderHook(() => useActiveAward());
-    act(() => observerCallback!([{ isIntersecting: false, target: document.getElementById("mvp")! }]));
+    placeSections({ "top-talent": -900, "top-project": -200, "top-project-leader": -100, "best-manager": -50, "signature-2025-creator": 0, mvp: 10 });
+    act(() => observerCallback!([]));
+    expect(result.current.active).toBe("mvp");
+
+    placeSections({ "top-talent": 700, "top-project": 1400 });
+    act(() => observerCallback!([]));
     expect(result.current.active).toBe("top-talent");
   });
 

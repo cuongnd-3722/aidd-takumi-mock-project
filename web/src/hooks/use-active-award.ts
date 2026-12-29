@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { AWARD_SLUGS, DEFAULT_AWARD_SLUG, resolveAwardSlug, type AwardSlug } from "@/lib/award-slug";
 
+const READING_LINE_RATIO = 0.4;
 const VIEWPORT_BAND = "-96px 0px -60% 0px";
 
 function subscribeToHash(onChange: () => void) {
@@ -28,11 +29,16 @@ export function useActiveAward(): {
     let observer: IntersectionObserver | undefined;
     if (typeof IntersectionObserver !== "undefined") {
       observer = new IntersectionObserver(
-        (entries) => {
-          const entering = entries.find((entry) => entry.isIntersecting);
-          if (entering) {
-            setInView(resolveAwardSlug(entering.target.id));
+        () => {
+          const readingLine = window.innerHeight * READING_LINE_RATIO;
+          let current: AwardSlug = DEFAULT_AWARD_SLUG;
+          for (const slug of AWARD_SLUGS) {
+            const section = document.getElementById(slug);
+            if (section && section.getBoundingClientRect().top <= readingLine) {
+              current = slug;
+            }
           }
+          setInView(current);
         },
         { rootMargin: VIEWPORT_BAND },
       );

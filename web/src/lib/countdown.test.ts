@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { getCountdown } from "./countdown";
+import { describe, expect, it, vi } from "vitest";
+import { currentTimeMs, getCountdown } from "./countdown";
 
 const TARGET = "2025-12-26T18:30:00+07:00";
 const at = (iso: string) => new Date(iso);
@@ -65,4 +65,13 @@ describe("getCountdown", () => {
       });
     },
   );
+});
+
+describe("currentTimeMs", () => {
+  it("returns the clock time in milliseconds", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2025-12-26T00:00:00Z"));
+    expect(currentTimeMs()).toBe(Date.parse("2025-12-26T00:00:00Z"));
+    vi.useRealTimers();
+  });
 });

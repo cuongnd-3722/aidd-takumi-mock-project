@@ -22,3 +22,7 @@ export function getCountdown(targetIso: string | undefined, now: Date): Countdow
     isPast: false,
   };
 }
+
+export function currentTimeMs(): number {
+  return Date.now();
+}
