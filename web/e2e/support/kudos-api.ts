@@ -134,6 +134,17 @@ export function kudosApi(request: APIRequestContext) {
     return { id, title };
   };
 
+  const notifications = async (
+    session: keyof SessionFile,
+    query: string,
+  ): Promise<{ id: number; type: string }[]> => {
+    const response = await request.get(
+      `${url}/rest/v1/notifications?select=id,type&${query}`,
+      { headers: headers(session) },
+    );
+    return (await response.json()) as { id: number; type: string }[];
+  };
+
   const stats = async (session: keyof SessionFile) => {
     const id = await profileId(session);
     const response = await request.get(
@@ -153,6 +164,7 @@ export function kudosApi(request: APIRequestContext) {
     profileId,
     heart,
     openBox,
+    notifications,
     openBoxOnlyIf,
     setStatus,
     update,

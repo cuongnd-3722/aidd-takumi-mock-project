@@ -293,6 +293,35 @@
       "openGift": "Open the gift box",
       "prize": "A mystery gift from the organisers",
       "prizeNote": "The organisers will contact you to hand over the gift after the event."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "bellUnread": "Notifications, {count} unread",
+      "viewAll": "View all",
+      "markAll": "Mark all as read",
+      "empty": "No notifications yet",
+      "more": "Load more",
+      "loading": "Loading…",
+      "failed": "Notifications could not be loaded. Please try again.",
+      "standards": "Community standards",
+      "unread": "Unread",
+      "types": {
+        "kudoReceived": "Sunner {name} has just sent you a heartfelt note of recognition!",
+        "heart": "Wow! Your message to Sunner {name} has just received another heart!",
+        "secretBox": "Congratulations! You have just earned a new Secret Box! Click here to open it now!",
+        "rankUp": "You have received {count, plural, one {# message} other {# messages}} from colleagues and ranked up to {title}!\nKeep spreading positive energy to your colleagues!",
+        "kudoHidden": "What a pity! One of your messages was temporarily hidden because it did not meet some standards. Please read the standards and send it to your teammate again!",
+        "allIcons": "Congratulations on collecting all 6 SAA badges. Your gift from the organisers is {gift}. The organisers will contact you to deliver it at the end of the event."
+      },
+      "time": {
+        "now": "Just now",
+        "minute": "{count, plural, one {# minute} other {# minutes}} ago",
+        "hour": "{count, plural, one {# hour} other {# hours}} ago",
+        "day": "{count, plural, one {# day} other {# days}} ago",
+        "week": "{count, plural, one {# week} other {# weeks}} ago",
+        "month": "{count, plural, one {# month} other {# months}} ago",
+        "year": "{count, plural, one {# year} other {# years}} ago"
+      }
     }
   }
 }

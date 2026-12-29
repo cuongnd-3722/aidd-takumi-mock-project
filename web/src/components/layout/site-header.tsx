@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { Icon } from "@/components/ui/icon";
-import { useComingSoon } from "@/hooks/use-coming-soon";
+import { NotificationBell } from "@/components/notifications/notification-bell";
 import { AccountMenu, type Account } from "./account-menu";
 import { LanguageSwitcher } from "./language-switcher";
 import { Logo } from "./logo";
@@ -21,7 +20,6 @@ export function SiteHeader(props: SiteHeaderProps) {
   const { variant } = props;
   const t = useTranslations("common");
   const pathname = usePathname();
-  const { show } = useComingSoon();
   const isApp = variant === "app";
   const links = [
     { href: "/", label: t("nav.about") },
@@ -70,15 +68,7 @@ export function SiteHeader(props: SiteHeaderProps) {
         </div>
         <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           {isApp ? (
-            <button
-              type="button"
-              aria-label={t("a11y.notifications")}
-              onClick={show}
-              className="relative flex size-10 cursor-pointer items-center justify-center rounded hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-gold"
-            >
-              <Icon src="/assets/shared/icon-bell.svg" />
-              <span className="absolute top-[9px] right-[9px] size-2 rounded-full bg-danger" />
-            </button>
+            <NotificationBell />
           ) : null}
           <LanguageSwitcher />
           {props.variant === "app" ? (

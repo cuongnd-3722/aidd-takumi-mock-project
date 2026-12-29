@@ -38,16 +38,13 @@ test("destinations without a screen show a notice that disappears after 3 second
   const notice = page.getByRole("status");
   await expect(notice).toBeHidden();
 
-  await page.getByRole("button", { name: "Thông báo" }).click();
-  await expect(notice).toHaveText("Sắp ra mắt");
-  await expect(page).toHaveURL(/\/$/);
-  await expect(notice).toBeHidden({ timeout: 4500 });
-
   await page
     .getByRole("contentinfo")
     .getByRole("button", { name: "Tiêu chuẩn chung" })
     .click();
   await expect(notice).toHaveText("Sắp ra mắt");
+  await expect(page).toHaveURL(/\/$/);
+  await expect(notice).toBeHidden({ timeout: 4500 });
 });
 
 test("language menu switches the whole page to English and remembers it", async ({

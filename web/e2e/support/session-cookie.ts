@@ -5,11 +5,12 @@ import type { BrowserContext } from "@playwright/test";
 export const E2E_USER_EMAIL = "e2e.sunner@example.com";
 export const E2E_SECOND_EMAIL = "e2e.second@example.com";
 export const E2E_BOXES_EMAIL = "e2e.boxes@example.com";
+export const E2E_NOTIFY_EMAIL = "e2e.watcher@example.com";
 export const E2E_ADMIN_EMAIL = "e2e.admin@example.com";
 export const SESSION_FILE = join(__dirname, "..", "..", ".e2e-session.json");
 
 export type SessionCookie = { name: string; value: string };
-export type SessionFile = Record<"shared" | "disposable" | "second" | "admin" | "boxes", SessionCookie[]>;
+export type SessionFile = Record<"shared" | "disposable" | "second" | "admin" | "boxes" | "notify", SessionCookie[]>;
 
 export function readSessions(): SessionFile {
   return JSON.parse(readFileSync(SESSION_FILE, "utf8"));
