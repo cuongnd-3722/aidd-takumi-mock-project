@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { expectNoSidewaysOverflow } from "./support/layout";
 import { signInForE2e } from "./support/session-cookie";
 
 const SLUGS = ["top-talent", "top-project", "top-project-leader", "best-manager", "signature-2025-creator", "mvp"];
@@ -81,6 +82,13 @@ test("the floating button opens two quick actions and closes again", async ({ pa
   await page.getByRole("button", { name: "Đóng" }).click();
   await expect(rules).toBeHidden();
   await expect(open).toHaveAttribute("aria-expanded", "false");
+  await expect(open).toBeFocused();
+
+  await open.click();
+  await expect(rules).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(rules).toBeHidden();
+  await expect(open).toBeFocused();
 });
 
 test("award cards stack in one column on a phone", async ({ page }) => {
@@ -91,5 +99,5 @@ test("award cards stack in one column on a phone", async ({ page }) => {
   const second = (await cards.nth(1).boundingBox())!;
   expect(second.x).toBe(first.x);
   expect(second.y).toBeGreaterThan(first.y + first.height - 1);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  await expectNoSidewaysOverflow(page);
 });

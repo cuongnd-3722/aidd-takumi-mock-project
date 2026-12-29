@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/icon";
 import { useComingSoon } from "@/hooks/use-coming-soon";
 
@@ -13,12 +13,31 @@ type QuickActionsProps = { labels: { open: string; rules: string; writeKudos: st
 export function QuickActions({ labels }: QuickActionsProps) {
   const [open, setOpen] = useState(false);
   const { show } = useComingSoon();
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const firstActionRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
+
+  useEffect(() => {
+    if (open) {
+      firstActionRef.current?.focus();
+    } else if (wasOpen.current) {
+      triggerRef.current?.focus();
+    }
+    wasOpen.current = open;
+  }, [open]);
 
   return (
-    <div className="fixed right-[19px] bottom-8 z-30 flex flex-col items-end gap-5">
+    <div
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          setOpen(false);
+        }
+      }}
+      className="fixed right-[19px] bottom-8 z-30 flex flex-col items-end gap-5"
+    >
       {open ? (
         <>
-          <button type="button" onClick={show} className={ACTION}>
+          <button ref={firstActionRef} type="button" onClick={show} className={ACTION}>
             <Image src="/assets/home/icon-saa.svg" alt="" width={24} height={24} />
             {labels.rules}
           </button>
@@ -37,6 +56,7 @@ export function QuickActions({ labels }: QuickActionsProps) {
         </>
       ) : null}
       <button
+        ref={triggerRef}
         type="button"
         aria-label={labels.open}
         aria-expanded={open}

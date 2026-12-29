@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { expectNoSidewaysOverflow } from "./support/layout";
 import { signInForE2e } from "./support/session-cookie";
 
 const SLUGS = ["top-talent", "top-project", "top-project-leader", "best-manager", "signature-2025-creator", "mvp"];
@@ -65,7 +66,7 @@ test("the awards page is readable on a phone without sideways scrolling", async 
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/awards");
   await expect(page.locator("#top-talent").getByRole("heading")).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  await expectNoSidewaysOverflow(page);
 });
 
 test("scrolling back to the top returns the menu to Top Talent", async ({ page }) => {
@@ -74,4 +75,22 @@ test("scrolling back to the top returns the menu to Top Talent", async ({ page }
   await expect(menu.getByRole("link", { name: "MVP" })).toHaveAttribute("aria-current", "true");
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await expect(menu.getByRole("link", { name: "Top Talent" })).toHaveAttribute("aria-current", "true");
+});
+
+test("jumping straight to the bottom or the top keeps the menu in step", async ({ page }) => {
+  await page.goto("/awards");
+  const menu = page.getByRole("navigation", { name: "Hạng mục giải thưởng" });
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+  await expect(menu.getByRole("link", { name: "MVP" })).toHaveAttribute("aria-current", "true");
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect(menu.getByRole("link", { name: "Top Talent" })).toHaveAttribute("aria-current", "true");
+});
+
+test("the category menu can be driven from the keyboard", async ({ page }) => {
+  await page.goto("/awards");
+  const menu = page.getByRole("navigation", { name: "Hạng mục giải thưởng" });
+  await menu.getByRole("link", { name: "Top Project", exact: true }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/awards#top-project$/);
+  await expect(menu.getByRole("link", { name: "Top Project", exact: true })).toHaveAttribute("aria-current", "true");
 });

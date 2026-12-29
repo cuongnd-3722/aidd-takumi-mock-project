@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { expectNoSidewaysOverflow } from "./support/layout";
 import { signInForE2e } from "./support/session-cookie";
 
 test.beforeEach(async ({ context, baseURL }) => {
@@ -109,5 +110,41 @@ test("on a phone the header still offers every destination without sideways scro
     await expect(item).toBeInViewport({ ratio: 1 });
   }
   await expect(page.getByTestId("countdown-minutes")).toHaveText("00");
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  await expectNoSidewaysOverflow(page);
+});
+
+test("menus work from the keyboard and give focus back when closed", async ({ page }) => {
+  await page.goto("/");
+  const language = page.getByRole("button", { name: "Chọn ngôn ngữ" });
+  await language.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("menuitemradio", { name: "VN" })).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("menuitemradio", { name: "EN" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("menu")).toHaveCount(0);
+  await expect(language).toBeFocused();
+
+  const account = page.getByRole("button", { name: "Tài khoản" });
+  await account.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("menuitem", { name: "Profile" })).toBeFocused();
+  await page.keyboard.press("ArrowUp");
+  await expect(page.getByRole("menuitem", { name: "Logout" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("menu")).toHaveCount(0);
+});
+
+test("pages load without console errors", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") {
+      errors.push(message.text());
+    }
+  });
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/");
+  await page.goto("/awards#mvp");
+  await expect(page.locator("#mvp").getByRole("heading")).toBeInViewport();
+  expect(errors).toEqual([]);
 });

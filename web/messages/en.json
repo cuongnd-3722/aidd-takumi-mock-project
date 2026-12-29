@@ -22,7 +22,8 @@
       "footerNav": "Footer navigation",
       "notifications": "Notifications",
       "languageMenu": "Choose language",
-      "accountMenu": "Account"
+      "accountMenu": "Account",
+      "skip": "Skip to main content"
     }
   },
   "login": {

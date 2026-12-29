@@ -40,6 +40,18 @@ describe("useCountdown", () => {
     expect(result.current).toEqual({ days: "00", hours: "00", minutes: "00", isPast: true });
   });
 
+  it("starts from the time the server rendered with, then catches up with the clock", () => {
+    vi.setSystemTime(new Date("2025-12-26T18:27:30+07:00"));
+    const serverNow = Date.parse("2025-12-26T18:20:30+07:00");
+    const { result } = renderHook(() => useCountdown(TARGET, serverNow));
+    expect(result.current.minutes).toBe("09");
+
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(result.current.minutes).toBe("02");
+  });
+
   it("stops ticking after unmount", () => {
     vi.setSystemTime(new Date("2025-12-20T00:00:00+07:00"));
     const { unmount } = renderHook(() => useCountdown(TARGET));

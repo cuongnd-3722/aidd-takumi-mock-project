@@ -50,3 +50,12 @@ test("a forged session cookie does not grant access", async ({ page, context, ba
   await page.goto("/awards");
   await expect(page).toHaveURL(/\/login$/);
 });
+
+test("the login page does not ship protected award content to anonymous visitors", async ({ request }) => {
+  const response = await request.get("/login");
+  const body = await response.text();
+  expect(response.status()).toBe(200);
+  expect(body).not.toContain("15.000.000");
+  expect(body).not.toContain("Âu Cơ Art Center");
+  expect(body).not.toContain("Top Project Leader");
+});

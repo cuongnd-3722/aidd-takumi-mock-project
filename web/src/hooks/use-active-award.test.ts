@@ -3,21 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AWARD_SLUGS } from "@/lib/award-slug";
 import { useActiveAward } from "./use-active-award";
 
-type ObserverCallback = (entries: Pick<IntersectionObserverEntry, "isIntersecting" | "target">[]) => void;
-
-let observerCallback: ObserverCallback | undefined;
-let observed: Element[] = [];
-const disconnect = vi.fn();
-
-class FakeIntersectionObserver {
-  constructor(callback: ObserverCallback) {
-    observerCallback = callback;
-  }
-  observe(element: Element) {
-    observed.push(element);
-  }
-  disconnect = disconnect;
-}
+const scroll = () => window.dispatchEvent(new Event("scroll"));
 
 function mountSections() {
   for (const slug of AWARD_SLUGS) {
@@ -37,10 +23,11 @@ function placeSections(tops: Partial<Record<(typeof AWARD_SLUGS)[number], number
 
 describe("useActiveAward", () => {
   beforeEach(() => {
-    observed = [];
-    observerCallback = undefined;
-    disconnect.mockClear();
-    vi.stubGlobal("IntersectionObserver", FakeIntersectionObserver);
+    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
+      callback(0);
+      return 1;
+    });
+    vi.stubGlobal("cancelAnimationFrame", vi.fn());
     window.scrollTo = vi.fn();
     window.history.replaceState(null, "", "/awards");
     vi.stubGlobal("innerHeight", 900);
@@ -79,21 +66,19 @@ describe("useActiveAward", () => {
 
   it("follows the last award whose top has passed the reading line", () => {
     const { result } = renderHook(() => useActiveAward());
-    expect(observed.map((element) => element.id)).toEqual([...AWARD_SLUGS]);
-
     placeSections({ "top-talent": -900, "top-project": -200, "top-project-leader": 100, "best-manager": 900 });
-    act(() => observerCallback!([]));
+    act(scroll);
     expect(result.current.active).toBe("top-project-leader");
   });
 
   it("returns to Top Talent when the page is scrolled back to the top", () => {
     const { result } = renderHook(() => useActiveAward());
     placeSections({ "top-talent": -900, "top-project": -200, "top-project-leader": -100, "best-manager": -50, "signature-2025-creator": 0, mvp: 10 });
-    act(() => observerCallback!([]));
+    act(scroll);
     expect(result.current.active).toBe("mvp");
 
     placeSections({ "top-talent": 700, "top-project": 1400 });
-    act(() => observerCallback!([]));
+    act(scroll);
     expect(result.current.active).toBe("top-talent");
   });
 
@@ -107,26 +92,17 @@ describe("useActiveAward", () => {
     expect(result.current.active).toBe("top-project-leader");
   });
 
-  it("reset clears the hash, returns to Top Talent and scrolls to the top", () => {
-    window.history.replaceState(null, "", "/awards#mvp");
-    const { result } = renderHook(() => useActiveAward());
-    act(() => result.current.reset());
+  it("picks up a page that was already scrolled before it mounted", () => {
+    vi.stubGlobal("scrollY", 2400);
+    placeSections({ "top-talent": -1800, "top-project": -1100, "top-project-leader": -400, "best-manager": 300 });
+    expect(renderHook(() => useActiveAward()).result.current.active).toBe("best-manager");
+  });
 
+  it("stops following the scroll position after unmount", () => {
+    const { result, unmount } = renderHook(() => useActiveAward());
+    unmount();
+    placeSections({ "top-talent": -900, "top-project": -200 });
+    act(scroll);
     expect(result.current.active).toBe("top-talent");
-    expect(window.location.hash).toBe("");
-    expect(window.location.pathname).toBe("/awards");
-    expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
-  });
-
-  it("stops observing on unmount", () => {
-    renderHook(() => useActiveAward()).unmount();
-    expect(disconnect).toHaveBeenCalledTimes(1);
-  });
-
-  it("works without IntersectionObserver support", () => {
-    vi.stubGlobal("IntersectionObserver", undefined);
-    const { result } = renderHook(() => useActiveAward());
-    act(() => result.current.select("mvp"));
-    expect(result.current.active).toBe("mvp");
   });
 });

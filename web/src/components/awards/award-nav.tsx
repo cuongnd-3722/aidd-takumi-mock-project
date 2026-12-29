@@ -19,6 +19,9 @@ export function AwardNav({ label, items }: AwardNavProps) {
             href={`#${item.slug}`}
             aria-current={isActive ? "true" : undefined}
             onClick={(event) => {
+              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+                return;
+              }
               event.preventDefault();
               select(item.slug);
             }}

@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { loginWithGoogle } from "@/app/login/actions";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { SkipLink } from "@/components/layout/skip-link";
 
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const t = await getTranslations("login");
@@ -13,8 +14,9 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       <Image src="/assets/login/keyvisual.jpg" alt="" fill priority sizes="100vw" className="object-cover object-right" />
       <Image src="/assets/login/cover-left.png" alt="" fill sizes="100vw" className="object-fill" />
       <Image src="/assets/login/cover-bottom.png" alt="" fill sizes="100vw" className="top-auto! h-[86%]! object-fill" />
+      <SkipLink />
       <SiteHeader variant="login" />
-      <main data-testid="login-page" className="page-gutter relative z-10 flex flex-1 flex-col justify-center pt-[184px] pb-24 xl:justify-start xl:pt-[288px]">
+      <main id="main" data-testid="login-page" className="page-gutter relative z-10 flex flex-1 flex-col justify-center pt-[184px] pb-24 xl:justify-start xl:pt-[288px]">
         <Image
           src="/assets/shared/root-further.png"
           alt={t("keyVisualAlt")}

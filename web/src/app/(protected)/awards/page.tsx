@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { AwardNav } from "@/components/awards/award-nav";
 import { KudosBlock } from "@/components/layout/kudos-block";
 import { Icon } from "@/components/ui/icon";
+import { requireSession } from "@/auth";
 import { AWARDS } from "@/content/awards";
 
 const LABEL = "text-2xl leading-8 font-bold text-gold";
@@ -10,6 +11,7 @@ const AMOUNT = "text-4xl leading-[44px] font-bold";
 const NOTE = "text-sm leading-5 font-bold tracking-[0.1px]";
 
 export default async function AwardsPage() {
+  await requireSession();
   const t = await getTranslations("awards");
 
   const prize = (slug: string, key: "value1" | "value2") => (
@@ -26,7 +28,7 @@ export default async function AwardsPage() {
   );
 
   return (
-    <main data-testid="awards-page" className="relative overflow-x-clip pb-24">
+    <main id="main" data-testid="awards-page" className="relative overflow-x-clip pb-24">
       <div className="absolute inset-x-0 top-0 h-[627px]">
         <Image src="/assets/awards/keyvisual.jpg" alt={t("keyVisualAlt")} fill priority sizes="100vw" className="top-20! h-[547px]! object-cover" />
         <Image src="/assets/awards/cover.png" alt="" fill sizes="100vw" className="object-fill" />

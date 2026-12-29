@@ -6,15 +6,17 @@ import { HeroActions } from "@/components/home/hero-actions";
 import { QuickActions } from "@/components/home/quick-actions";
 import { KudosBlock } from "@/components/layout/kudos-block";
 import { Icon } from "@/components/ui/icon";
+import { requireSession } from "@/auth";
 import { AWARDS } from "@/content/awards";
 import { currentTimeMs } from "@/lib/countdown";
 
 export default async function HomePage() {
+  await requireSession();
   const t = await getTranslations("home");
   const story = "text-justify text-lg leading-7 font-bold sm:text-2xl sm:leading-8";
 
   return (
-    <main data-testid="home-page" className="relative overflow-x-clip pb-24">
+    <main id="main" data-testid="home-page" className="relative overflow-x-clip pb-24">
       <div className="absolute inset-x-0 top-0 h-[1480px]">
         <Image src="/assets/home/keyvisual.jpg" alt="" fill priority sizes="100vw" className="h-[1392px]! object-cover object-top" />
         <Image src="/assets/home/cover.png" alt="" fill sizes="100vw" className="object-fill" />

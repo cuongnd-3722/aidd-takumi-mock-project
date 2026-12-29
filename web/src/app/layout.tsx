@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Montserrat, Montserrat_Alternates } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale } from "next-intl/server";
+import { getLocale, getMessages } from "next-intl/server";
 import { ComingSoonToast } from "@/components/ui/coming-soon-toast";
 import { ComingSoonProvider } from "@/hooks/use-coming-soon";
 import "./globals.css";
@@ -25,10 +25,11 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const locale = await getLocale();
+  const { common } = await getMessages();
   return (
-    <html lang={locale} className={`${montserrat.variable} ${montserratAlternates.variable} antialiased`}>
+    <html lang={locale} data-scroll-behavior="smooth" className={`${montserrat.variable} ${montserratAlternates.variable} antialiased`}>
       <body className="flex min-h-screen flex-col font-sans">
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={{ common }}>
           <ComingSoonProvider>
             {children}
             <ComingSoonToast />
