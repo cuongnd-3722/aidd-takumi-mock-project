@@ -181,6 +181,65 @@
       "collectText": "Những Sunner thu thập trọn bộ 6 icon sẽ nhận về một phần quà bí ẩn từ SAA 2025.",
       "nationalHeading": "KUDOS QUỐC DÂN",
       "nationalText": "5 Kudos nhận về nhiều ❤️ nhất toàn Sun* sẽ chính thức trở thành Kudos Quốc Dân và được trao phần quà đặc biệt từ SAA 2025: Root Further."
+    },
+    "board": {
+      "tagline": "Hệ thống ghi nhận và cảm ơn",
+      "pill": "Hôm nay, bạn muốn gửi lời cảm ơn và ghi nhận đến ai?",
+      "profileSearch": "Tìm kiếm profile Sunner",
+      "noPeople": "Không tìm thấy ai",
+      "eyebrow": "Sun* Annual Awards 2025",
+      "highlight": "HIGHLIGHT KUDOS",
+      "spotlight": "SPOTLIGHT BOARD",
+      "all": "ALL KUDOS",
+      "total": "{count} KUDOS",
+      "hashtag": "Hashtag",
+      "department": "Phòng ban",
+      "filterValue": "{label}: {value}",
+      "previous": "Kudos trước",
+      "next": "Kudos tiếp theo",
+      "empty": "Hiện tại chưa có Kudos nào.",
+      "loading": "Đang tải thêm Kudos…",
+      "loadFailed": "Không tải được thêm Kudos.",
+      "retry": "Thử lại",
+      "sends": "gửi tới",
+      "anonymous": "Người gửi ẩn danh",
+      "edited": "đã chỉnh sửa",
+      "heart": "Thả tim",
+      "heartFailed": "Không thả tim được. Vui lòng thử lại.",
+      "copyLink": "Copy Link",
+      "copied": "Link copied — ready to share!",
+      "copyFailed": "Không sao chép được liên kết.",
+      "detail": "Xem chi tiết",
+      "close": "Đóng",
+      "image": "Ảnh {index} của Kudos",
+      "viewImage": "Xem ảnh {index}",
+      "stars": "{count, plural, other {# sao}}",
+      "starsHint": "1 sao: nhận 10 Kudos · 2 sao: nhận 20 Kudos · 3 sao: nhận 50 Kudos",
+      "stats": {
+        "label": "Thống kê của bạn",
+        "received": "Số Kudos bạn nhận được:",
+        "sent": "Số Kudos bạn đã gửi:",
+        "hearts": "Số tim bạn nhận được:",
+        "opened": "Số Secret Box bạn đã mở:",
+        "unopened": "Số Secret Box chưa mở:",
+        "open": "Mở Secret Box"
+      },
+      "gifts": {
+        "title": "10 SUNNER NHẬN QUÀ MỚI NHẤT",
+        "empty": "Chưa có dữ liệu"
+      },
+      "campaign": {
+        "label": "Ngày x2 tim",
+        "title": "Ngày x2 tim – lan tỏa gấp đôi yêu thương!",
+        "text": "Từ {startTime} ngày {startDate} đến {endTime} ngày {endDate}, tất cả tim bạn nhận được đều được nhân đôi."
+      },
+      "preview": {
+        "unit": "Tên đơn vị: {code}",
+        "received": "Số Kudos nhận được:",
+        "sent": "Số Kudos đã gửi:",
+        "send": "Gửi KUDO",
+        "loading": "Đang tải…"
+      }
     }
   }
 }

@@ -14,7 +14,8 @@ const NAV_ITEM =
 const NAV_IDLE = "rounded border-transparent hover:bg-gold/10";
 const NAV_ACTIVE = "border-gold text-gold text-glow";
 
-type SiteHeaderProps = { variant: "login" } | { variant: "app"; account: Account };
+type SiteHeaderProps =
+  { variant: "login" } | { variant: "app"; account: Account };
 
 export function SiteHeader(props: SiteHeaderProps) {
   const { variant } = props;
@@ -25,23 +26,34 @@ export function SiteHeader(props: SiteHeaderProps) {
   const links = [
     { href: "/", label: t("nav.about") },
     { href: "/awards", label: t("nav.awards") },
+    { href: "/kudos", label: t("nav.kudos") },
   ];
+  const isActive = (href: string) =>
+    href === "/"
+      ? pathname === "/"
+      : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 h-20 bg-[#101417cc] backdrop-blur-sm">
       <div className="page-gutter flex h-full items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-6 lg:gap-16">
           {isApp ? (
-            <Link href="/" className="shrink-0 focus-visible:outline-2 focus-visible:outline-gold">
+            <Link
+              href="/"
+              className="shrink-0 focus-visible:outline-2 focus-visible:outline-gold"
+            >
               <Logo alt={t("a11y.logo")} width={52} height={48} />
             </Link>
           ) : (
             <Logo alt={t("a11y.logo")} width={52} height={48} />
           )}
           {isApp ? (
-            <nav aria-label={t("a11y.mainNav")} className="hidden items-center gap-6 lg:flex">
+            <nav
+              aria-label={t("a11y.mainNav")}
+              className="hidden items-center gap-6 lg:flex"
+            >
               {links.map((link) => {
-                const active = pathname === link.href;
+                const active = isActive(link.href);
                 return (
                   <Link
                     key={link.href}
@@ -53,9 +65,6 @@ export function SiteHeader(props: SiteHeaderProps) {
                   </Link>
                 );
               })}
-              <button type="button" onClick={show} className={`${NAV_ITEM} ${NAV_IDLE}`}>
-                {t("nav.kudos")}
-              </button>
             </nav>
           ) : null}
         </div>
@@ -72,13 +81,18 @@ export function SiteHeader(props: SiteHeaderProps) {
             </button>
           ) : null}
           <LanguageSwitcher />
-          {props.variant === "app" ? <AccountMenu account={props.account} /> : null}
+          {props.variant === "app" ? (
+            <AccountMenu account={props.account} />
+          ) : null}
         </div>
       </div>
       {isApp ? (
-        <nav aria-label={t("a11y.mainNav")} className="flex h-12 items-center justify-between overflow-x-auto bg-[#101417] px-3 sm:justify-center sm:gap-6 lg:hidden">
+        <nav
+          aria-label={t("a11y.mainNav")}
+          className="flex h-12 items-center justify-between overflow-x-auto bg-[#101417] px-3 sm:justify-center sm:gap-6 lg:hidden"
+        >
           {links.map((link) => {
-            const active = pathname === link.href;
+            const active = isActive(link.href);
             return (
               <Link
                 key={link.href}
@@ -90,9 +104,6 @@ export function SiteHeader(props: SiteHeaderProps) {
               </Link>
             );
           })}
-          <button type="button" onClick={show} className="flex h-12 cursor-pointer items-center px-1.5 text-[13px] leading-5 font-bold whitespace-nowrap">
-            {t("nav.kudos")}
-          </button>
         </nav>
       ) : null}
     </header>

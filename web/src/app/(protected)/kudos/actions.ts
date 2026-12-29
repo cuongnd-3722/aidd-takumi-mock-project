@@ -3,17 +3,44 @@
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import sharp from "sharp";
-import { BODY_HTML_MAX, checkImageFile, invalidFields, KUDO_LIMITS, searchPattern, sendErrorOf, type SendError } from "@/lib/kudo-form";
+import {
+  BODY_HTML_MAX,
+  checkImageFile,
+  invalidFields,
+  KUDO_LIMITS,
+  searchPattern,
+  sendErrorOf,
+  type SendError,
+} from "@/lib/kudo-form";
 import { prepareKudoBody } from "@/lib/kudos";
+import { isKudoId, parseBoardFilters } from "@/lib/kudos-board";
+import {
+  getFeedPage,
+  getProfilePreview,
+  type FeedPage,
+  type ProfilePreview,
+} from "@/server/kudos";
 import { getCurrentProfile, requireSession } from "@/server/session";
 
 const BUCKET = "kudo-images";
-const IMAGE_PATH = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-const FORMATS = { "image/jpeg": "jpeg", "image/png": "png", "image/webp": "webp" } as const;
+const IMAGE_PATH =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const FORMATS = {
+  "image/jpeg": "jpeg",
+  "image/png": "png",
+  "image/webp": "webp",
+} as const;
 
-export type PersonOption = { id: string; name: string; avatarUrl: string | null; departmentCode: string | null };
+export type PersonOption = {
+  id: string;
+  name: string;
+  avatarUrl: string | null;
+  departmentCode: string | null;
+};
 
-export async function searchPeopleAction(query: unknown): Promise<PersonOption[]> {
+export async function searchPeopleAction(
+  query: unknown,
+): Promise<PersonOption[]> {
   const pattern = typeof query === "string" ? searchPattern(query) : null;
   if (!pattern) {
     return [];
@@ -31,14 +58,27 @@ export async function searchPeopleAction(query: unknown): Promise<PersonOption[]
     console.error("searchPeopleAction failed:", error.message);
     return [];
   }
-  return (data as unknown as { id: string; full_name: string; avatar_url: string | null; departments: { code: string } | null }[]).map(
-    (row) => ({ id: row.id, name: row.full_name, avatarUrl: row.avatar_url, departmentCode: row.departments?.code ?? null }),
-  );
+  return (
+    data as unknown as {
+      id: string;
+      full_name: string;
+      avatar_url: string | null;
+      departments: { code: string } | null;
+    }[]
+  ).map((row) => ({
+    id: row.id,
+    name: row.full_name,
+    avatarUrl: row.avatar_url,
+    departmentCode: row.departments?.code ?? null,
+  }));
 }
 
-export type UploadResult = { ok: true; path: string } | { ok: false; error: "type" | "size" | "failed" };
+export type UploadResult =
+  { ok: true; path: string } | { ok: false; error: "type" | "size" | "failed" };
 
-export async function uploadKudoImageAction(form: FormData): Promise<UploadResult> {
+export async function uploadKudoImageAction(
+  form: FormData,
+): Promise<UploadResult> {
   const supabase = await requireSession();
   const file = form.get("file");
   if (!(file instanceof File)) {
@@ -51,13 +91,20 @@ export async function uploadKudoImageAction(form: FormData): Promise<UploadResul
   const format = FORMATS[file.type as keyof typeof FORMATS];
   let clean: Buffer;
   try {
-    const image = sharp(Buffer.from(await file.arrayBuffer()), { limitInputPixels: 40_000_000 });
+    const image = sharp(Buffer.from(await file.arrayBuffer()), {
+      limitInputPixels: 40_000_000,
+    });
     if ((await image.metadata()).format !== format) {
       return { ok: false, error: "type" };
     }
     clean = await image
       .rotate()
-      .resize({ width: 2000, height: 2000, fit: "inside", withoutEnlargement: true })
+      .resize({
+        width: 2000,
+        height: 2000,
+        fit: "inside",
+        withoutEnlargement: true,
+      })
       .toFormat(format)
       .toBuffer();
   } catch {
@@ -67,7 +114,9 @@ export async function uploadKudoImageAction(form: FormData): Promise<UploadResul
     return { ok: false, error: "size" };
   }
   const path = randomUUID();
-  const { error } = await supabase.storage.from(BUCKET).upload(path, clean, { contentType: file.type });
+  const { error } = await supabase.storage
+    .from(BUCKET)
+    .upload(path, clean, { contentType: file.type });
   if (error) {
     console.error("uploadKudoImageAction failed:", error.message);
     return { ok: false, error: "failed" };
@@ -109,7 +158,9 @@ function isSendInput(input: unknown): input is SendKudoInput {
     Array.isArray(value.hashtagIds) &&
     value.hashtagIds.every((id) => Number.isInteger(id)) &&
     Array.isArray(value.imagePaths) &&
-    value.imagePaths.every((path) => typeof path === "string" && IMAGE_PATH.test(path)) &&
+    value.imagePaths.every(
+      (path) => typeof path === "string" && IMAGE_PATH.test(path),
+    ) &&
     typeof value.isAnonymous === "boolean" &&
     typeof value.nickname === "string"
   );
@@ -158,4 +209,44 @@ export async function sendKudoAction(input: unknown): Promise<SendResult> {
   }
   revalidatePath("/", "layout");
   return { ok: true };
+}
+
+export type HeartResult =
+  { ok: true; heartedByMe: boolean; heartPoints: number } | { ok: false };
+
+export async function toggleHeartAction(id: unknown): Promise<HeartResult> {
+  const supabase = await requireSession();
+  if (typeof id !== "string" || !isKudoId(id)) {
+    return { ok: false };
+  }
+  const { data, error } = await supabase
+    .rpc("toggle_heart", { p_kudo: id })
+    .single();
+  if (error) {
+    return { ok: false };
+  }
+  const row = data as { hearted: boolean; heart_points: number };
+  return { ok: true, heartedByMe: row.hearted, heartPoints: row.heart_points };
+}
+
+export async function loadFeedPageAction(
+  filters: unknown,
+  cursor: unknown,
+): Promise<FeedPage> {
+  const query = (filters ?? {}) as Record<string, unknown>;
+  const asText = (value: unknown) =>
+    typeof value === "number" ? String(value) : undefined;
+  return getFeedPage(
+    parseBoardFilters({
+      hashtag: asText(query.hashtagId),
+      department: asText(query.departmentId),
+    }),
+    typeof cursor === "string" ? cursor : null,
+  );
+}
+
+export async function profilePreviewAction(
+  id: unknown,
+): Promise<ProfilePreview | null> {
+  return typeof id === "string" ? getProfilePreview(id) : null;
 }

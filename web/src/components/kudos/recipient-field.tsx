@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { searchPeopleAction, type PersonOption } from "@/app/(protected)/kudos/actions";
+import {
+  searchPeopleAction,
+  type PersonOption,
+} from "@/app/(protected)/kudos/actions";
 import { ChevronIcon } from "./icons";
 import { PersonList } from "./person-list";
 
@@ -9,12 +12,23 @@ type RecipientFieldProps = {
   value: PersonOption | null;
   onChange(person: PersonOption | null): void;
   invalid: boolean;
+  required?: boolean;
+  plain?: boolean;
   labelledBy: string;
   placeholder: string;
   emptyText: string;
 };
 
-export function RecipientField({ value, onChange, invalid, labelledBy, placeholder, emptyText }: RecipientFieldProps) {
+export function RecipientField({
+  value,
+  onChange,
+  invalid,
+  required = true,
+  plain = false,
+  labelledBy,
+  placeholder,
+  emptyText,
+}: RecipientFieldProps) {
   const listId = useId();
   const [text, setText] = useState(value?.name ?? "");
   const [people, setPeople] = useState<PersonOption[] | null>(null);
@@ -64,9 +78,11 @@ export function RecipientField({ value, onChange, invalid, labelledBy, placehold
         aria-expanded={open}
         aria-controls={listId}
         aria-autocomplete="list"
-        aria-activedescendant={open && people.length > 0 ? `${listId}-${active}` : undefined}
+        aria-activedescendant={
+          open && people.length > 0 ? `${listId}-${active}` : undefined
+        }
         aria-invalid={invalid}
-        aria-required="true"
+        aria-required={required}
         autoComplete="off"
         value={text}
         placeholder={placeholder}
@@ -84,7 +100,11 @@ export function RecipientField({ value, onChange, invalid, labelledBy, placehold
           if (event.key === "ArrowDown" || event.key === "ArrowUp") {
             event.preventDefault();
             const step = event.key === "ArrowDown" ? 1 : -1;
-            setActive((current) => (people.length ? (current + step + people.length) % people.length : 0));
+            setActive((current) =>
+              people.length
+                ? (current + step + people.length) % people.length
+                : 0,
+            );
           } else if (event.key === "Enter" && people[active]) {
             event.preventDefault();
             pick(people[active]);
@@ -93,9 +113,15 @@ export function RecipientField({ value, onChange, invalid, labelledBy, placehold
             setPeople(null);
           }
         }}
-        className={`h-14 w-full rounded-lg border bg-white pr-12 pl-6 text-base leading-6 font-bold tracking-[0.15px] text-ink placeholder:text-[#999] focus-visible:outline-2 focus-visible:outline-gold-line ${invalid ? "border-danger" : "border-gold-line"}`}
+        className={
+          plain
+            ? "h-12 w-full bg-transparent text-base leading-6 font-bold tracking-[0.15px] text-white outline-none placeholder:text-white"
+            : `h-14 w-full rounded-lg border bg-white pr-12 pl-6 text-base leading-6 font-bold tracking-[0.15px] text-ink placeholder:text-[#999] focus-visible:outline-2 focus-visible:outline-gold-line ${invalid ? "border-danger" : "border-gold-line"}`
+        }
       />
-      <ChevronIcon className="pointer-events-none absolute top-4 right-6 text-ink" />
+      {plain ? null : (
+        <ChevronIcon className="pointer-events-none absolute top-4 right-6 text-ink" />
+      )}
       {open ? (
         <PersonList
           id={listId}

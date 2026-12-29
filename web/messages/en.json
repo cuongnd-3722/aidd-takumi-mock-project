@@ -181,6 +181,65 @@
       "collectText": "Sunners who collect all 6 icons will receive a mystery gift from SAA 2025.",
       "nationalHeading": "THE PEOPLE'S KUDOS",
       "nationalText": "The 5 Kudos with the most ❤️ across Sun* officially become the People's Kudos and receive a special gift from SAA 2025: Root Further."
+    },
+    "board": {
+      "tagline": "The recognition and thank-you system",
+      "pill": "Who would you like to thank and recognise today?",
+      "profileSearch": "Search Sunner profiles",
+      "noPeople": "No one found",
+      "eyebrow": "Sun* Annual Awards 2025",
+      "highlight": "HIGHLIGHT KUDOS",
+      "spotlight": "SPOTLIGHT BOARD",
+      "all": "ALL KUDOS",
+      "total": "{count} KUDOS",
+      "hashtag": "Hashtag",
+      "department": "Department",
+      "filterValue": "{label}: {value}",
+      "previous": "Previous Kudos",
+      "next": "Next Kudos",
+      "empty": "There are no Kudos yet.",
+      "loading": "Loading more Kudos…",
+      "loadFailed": "More Kudos could not be loaded.",
+      "retry": "Try again",
+      "sends": "sent to",
+      "anonymous": "Anonymous sender",
+      "edited": "edited",
+      "heart": "Give a heart",
+      "heartFailed": "The heart could not be saved. Please try again.",
+      "copyLink": "Copy Link",
+      "copied": "Link copied — ready to share!",
+      "copyFailed": "The link could not be copied.",
+      "detail": "View details",
+      "close": "Close",
+      "image": "Kudos image {index}",
+      "viewImage": "View image {index}",
+      "stars": "{count, plural, one {# star} other {# stars}}",
+      "starsHint": "1 star: 10 Kudos received · 2 stars: 20 Kudos received · 3 stars: 50 Kudos received",
+      "stats": {
+        "label": "Your numbers",
+        "received": "Kudos you received:",
+        "sent": "Kudos you sent:",
+        "hearts": "Hearts you received:",
+        "opened": "Secret Boxes you opened:",
+        "unopened": "Secret Boxes not opened yet:",
+        "open": "Open Secret Box"
+      },
+      "gifts": {
+        "title": "10 LATEST SUNNERS TO RECEIVE A GIFT",
+        "empty": "No data yet"
+      },
+      "campaign": {
+        "label": "Double-heart day",
+        "title": "Double-heart day – spread twice the love!",
+        "text": "From {startTime} on {startDate} to {endTime} on {endDate}, every heart you receive counts twice."
+      },
+      "preview": {
+        "unit": "Unit: {code}",
+        "received": "Kudos received:",
+        "sent": "Kudos sent:",
+        "send": "Send KUDO",
+        "loading": "Loading…"
+      }
     }
   }
 }

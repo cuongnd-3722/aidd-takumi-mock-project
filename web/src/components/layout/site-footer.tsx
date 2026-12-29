@@ -13,7 +13,9 @@ export function SiteFooter({ variant }: { variant: "login" | "app" }) {
   const t = useTranslations("common");
   const pathname = usePathname();
   const { show } = useComingSoon();
-  const copyright = <p className="font-alt text-base leading-6 font-bold">{t("copyright")}</p>;
+  const copyright = (
+    <p className="font-alt text-base leading-6 font-bold">{t("copyright")}</p>
+  );
 
   if (variant === "login") {
     return (
@@ -26,6 +28,7 @@ export function SiteFooter({ variant }: { variant: "login" | "app" }) {
   const links = [
     { href: "/", label: t("nav.about") },
     { href: "/awards", label: t("nav.awards") },
+    { href: "/kudos", label: t("nav.kudos") },
   ];
 
   return (
@@ -33,9 +36,15 @@ export function SiteFooter({ variant }: { variant: "login" | "app" }) {
       <div className="mx-auto flex w-full max-w-[1512px] flex-col items-center gap-6 px-6 py-10 xl:flex-row xl:justify-between xl:px-[90px]">
         <div className="flex flex-col items-center gap-6 xl:flex-row xl:gap-20">
           <Logo alt="" width={69} height={64} />
-          <nav aria-label={t("a11y.footerNav")} className="flex flex-wrap items-center justify-center gap-x-12 gap-y-2">
+          <nav
+            aria-label={t("a11y.footerNav")}
+            className="flex flex-wrap items-center justify-center gap-x-12 gap-y-2"
+          >
             {links.map((link) => {
-              const active = pathname === link.href;
+              const active =
+                link.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(link.href);
               return (
                 <Link
                   key={link.href}
@@ -47,9 +56,6 @@ export function SiteFooter({ variant }: { variant: "login" | "app" }) {
                 </Link>
               );
             })}
-            <button type="button" onClick={show} className={ITEM}>
-              {t("nav.kudos")}
-            </button>
             <button type="button" onClick={show} className={ITEM}>
               {t("nav.standards")}
             </button>
