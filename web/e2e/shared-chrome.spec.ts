@@ -69,7 +69,9 @@ test("account menu offers Profile and Logout, and closes on outside click", asyn
   await expect(page.getByRole("status")).toHaveText("Sắp ra mắt");
 });
 
-test("logout ends the session and returns to login", async ({ page }) => {
+test("logout ends the session and returns to login", async ({ page, context, baseURL }) => {
+  await context.clearCookies();
+  await signInForE2e(context, baseURL!, "disposable");
   await page.goto("/");
   await page.getByRole("button", { name: "Tài khoản" }).click();
   await page.getByRole("menuitem", { name: "Logout" }).click();

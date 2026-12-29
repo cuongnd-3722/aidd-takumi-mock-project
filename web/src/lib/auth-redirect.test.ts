@@ -21,9 +21,14 @@ describe("decideRoute", () => {
     expect(decideRoute("/login", true)).toEqual({ action: "redirect", to: "/" });
   });
 
-  it.each([true, false])("never guards the auth API (authenticated=%s)", (isAuthenticated) => {
-    expect(decideRoute("/api/auth/callback/google", isAuthenticated)).toEqual({ action: "allow" });
-    expect(decideRoute("/api/auth/signin", isAuthenticated)).toEqual({ action: "allow" });
+  it.each([true, false])("never guards the sign-in callback (authenticated=%s)", (isAuthenticated) => {
+    expect(decideRoute("/auth/callback", isAuthenticated)).toEqual({ action: "allow" });
+  });
+
+  it("guards paths that only look like the sign-in callback", () => {
+    expect(decideRoute("/auth/callback/extra", false)).toEqual({ action: "redirect", to: "/login" });
+    expect(decideRoute("/auth", false)).toEqual({ action: "redirect", to: "/login" });
+    expect(decideRoute("/api/auth/session", false)).toEqual({ action: "redirect", to: "/login" });
   });
 
   it("does not treat a look-alike path as the login page", () => {

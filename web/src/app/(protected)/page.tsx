@@ -6,12 +6,11 @@ import { HeroActions } from "@/components/home/hero-actions";
 import { QuickActions } from "@/components/home/quick-actions";
 import { KudosBlock } from "@/components/layout/kudos-block";
 import { Icon } from "@/components/ui/icon";
-import { requireSession } from "@/auth";
-import { AWARDS } from "@/content/awards";
 import { currentTimeMs } from "@/lib/countdown";
+import { getAwards, getEvent } from "@/server/content";
 
 export default async function HomePage() {
-  await requireSession();
+  const [awards, event] = await Promise.all([getAwards(), getEvent()]);
   const t = await getTranslations("home");
   const story = "text-justify text-lg leading-7 font-bold sm:text-2xl sm:leading-8";
 
@@ -33,7 +32,7 @@ export default async function HomePage() {
         />
         <div className="flex flex-col gap-4">
           <Countdown
-            targetIso={process.env.NEXT_PUBLIC_EVENT_START_AT}
+            targetIso={event.startsAt}
             initialNowMs={currentTimeMs()}
             labels={{ comingSoon: t("comingSoon"), days: t("days"), hours: t("hours"), minutes: t("minutes") }}
           />
@@ -41,11 +40,11 @@ export default async function HomePage() {
             <dl className="flex flex-wrap gap-x-[60px] gap-y-2">
               <div className="flex items-baseline gap-1">
                 <dt className="text-base leading-6 font-bold tracking-[0.15px]">{t("timeLabel")}</dt>
-                <dd className="text-2xl leading-8 font-bold text-gold">{t("date")}</dd>
+                <dd className="text-2xl leading-8 font-bold text-gold">{event.date}</dd>
               </div>
               <div className="flex items-baseline gap-1.5">
                 <dt className="text-base leading-6 font-bold tracking-[0.15px]">{t("venueLabel")}</dt>
-                <dd className="text-2xl leading-8 font-bold text-gold">{t("venue")}</dd>
+                <dd className="text-2xl leading-8 font-bold text-gold">{event.venue}</dd>
               </div>
             </dl>
             <p className="text-base leading-6 font-bold tracking-[0.5px]">{t("livestream")}</p>
@@ -86,7 +85,7 @@ export default async function HomePage() {
           {t("awardsTitle")}
         </h2>
         <div className="mt-20 grid grid-cols-1 justify-items-center gap-x-8 gap-y-20 sm:grid-cols-2 lg:grid-cols-3 lg:justify-between">
-          {AWARDS.map((award, index) => (
+          {awards.map((award, index) => (
             <article
               key={award.slug}
               className={`flex w-full max-w-[336px] flex-col ${index % 3 === 1 ? "lg:justify-self-center" : index % 3 === 2 ? "lg:justify-self-end" : "lg:justify-self-start"}`}
@@ -99,8 +98,8 @@ export default async function HomePage() {
                 sizes="336px"
                 className="aspect-square w-full rounded-3xl shadow-glow"
               />
-              <h3 className="mt-6 text-2xl leading-8 text-gold">{t(`cards.${award.slug}.name`)}</h3>
-              <p className="mt-1 line-clamp-3 text-base leading-6 tracking-[0.5px]">{t(`cards.${award.slug}.description`)}</p>
+              <h3 className="mt-6 text-2xl leading-8 text-gold">{award.name}</h3>
+              <p className="mt-1 line-clamp-3 text-base leading-6 tracking-[0.5px]">{award.cardDescription}</p>
               <Link
                 href={`/awards#${award.slug}`}
                 className="mt-1 flex h-14 w-fit items-center gap-1 text-base leading-6 font-medium tracking-[0.15px] hover:text-gold focus-visible:outline-2 focus-visible:outline-gold"

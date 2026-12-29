@@ -21,11 +21,15 @@ test("login header has a logo that cannot be clicked and no navigation or accoun
   await expect(header.getByRole("button", { name: "Chọn ngôn ngữ" })).toBeVisible();
 });
 
-test("the Google button sends the visitor to Google's sign-in", async ({ page }) => {
-  await page.route(/accounts\.google\.com/, (route) => route.fulfill({ status: 200, body: "google" }));
+test("the Google button starts Google sign-in through Supabase", async ({ page, baseURL }) => {
+  await page.route(/\/auth\/v1\/authorize/, (route) => route.fulfill({ status: 200, body: "supabase" }));
   await page.goto("/login");
   await page.getByRole("button", { name: "LOGIN With Google" }).click();
-  await expect(page).toHaveURL(/accounts\.google\.com.*client_id=/);
+  await expect(page).toHaveURL(/\/auth\/v1\/authorize\?/);
+  const target = new URL(page.url());
+  expect(target.searchParams.get("provider")).toBe("google");
+  expect(target.searchParams.get("redirect_to")).toBe(`${baseURL}/auth/callback`);
+  expect(target.searchParams.get("code_challenge")).toBeTruthy();
 });
 
 test("a failed sign-in shows the error right under the button", async ({ page }) => {

@@ -3,10 +3,10 @@ export type GuardDecision =
   | { action: "redirect"; to: "/login" | "/" };
 
 const LOGIN_PATH = "/login";
-const AUTH_API_PREFIX = "/api/auth/";
+const AUTH_CALLBACK_PATH = "/auth/callback";
 
 export function decideRoute(pathname: string, isAuthenticated: boolean): GuardDecision {
-  if (pathname.startsWith(AUTH_API_PREFIX)) {
+  if (pathname === AUTH_CALLBACK_PATH) {
     return { action: "allow" };
   }
   if (pathname === LOGIN_PATH) {

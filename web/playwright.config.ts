@@ -1,10 +1,12 @@
 import { defineConfig, devices } from "@playwright/test";
-import { getE2eAuthSecret } from "./e2e/support/e2e-env";
+import { localSupabase } from "./e2e/support/supabase-local";
 
 const PORT = 3100;
+const supabase = localSupabase();
 
 export default defineConfig({
   testDir: "e2e",
+  globalSetup: "./e2e/support/global-setup.ts",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   reporter: "list",
@@ -20,12 +22,8 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
     env: {
-      AUTH_SECRET: getE2eAuthSecret(),
-      AUTH_TRUST_HOST: "true",
-      AUTH_URL: `http://localhost:${PORT}`,
-      AUTH_GOOGLE_ID: "e2e-placeholder-client-id",
-      AUTH_GOOGLE_SECRET: "e2e-placeholder-client-secret",
-      NEXT_PUBLIC_EVENT_START_AT: "2025-12-26T18:30:00+07:00",
+      SUPABASE_URL: supabase.url,
+      SUPABASE_PUBLISHABLE_KEY: supabase.publishableKey,
     },
   },
 });

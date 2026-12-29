@@ -1,9 +1,11 @@
 # SAA 2025 web
 
 Login, Homepage SAA and the Awards System page of Sun* Annual Awards 2025.
-Next.js App Router, TypeScript, Tailwind, next-intl (VN / EN) and Auth.js with Google sign-in.
+Next.js App Router, TypeScript, Tailwind, next-intl (VN / EN) and Supabase (Auth with Google sign-in, Postgres for award and event data).
 
 ## Setup
+
+Start the local Supabase stack first (see [../backend/README.md](../backend/README.md)), then:
 
 ```bash
 npm install
@@ -14,9 +16,10 @@ Fill `.env.local`:
 
 | Variable | Meaning |
 |---|---|
-| `AUTH_SECRET` | Session signing secret (`npx auth secret`) |
-| `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | Google OAuth client. Redirect URI: `http://localhost:3000/api/auth/callback/google` |
-| `NEXT_PUBLIC_EVENT_START_AT` | Countdown target, ISO-8601 with offset, e.g. `2025-12-26T18:30:00+07:00` |
+| `SUPABASE_URL` | Supabase API URL. Local: `http://127.0.0.1:54321` |
+| `SUPABASE_PUBLISHABLE_KEY` | Publishable (anon) key, printed by `npm run status` in `backend/` |
+
+Both are read on the server only. The Google OAuth client is configured in Supabase, not here.
 
 ## Commands
 
@@ -25,12 +28,13 @@ Fill `.env.local`:
 | `npm run dev` | Dev server on http://localhost:3000 |
 | `npm run lint` / `npm run typecheck` | Static checks |
 | `npm run test` / `npm run test:coverage` | Unit tests (Vitest); coverage bar 90% lines / 80% branches on `src/lib`, `src/hooks` |
-| `npm run test:e2e` | Playwright on port 3100; signs in with a locally minted session cookie, no Google account needed |
+| `npm run test:e2e` | Playwright on port 3100. Needs the local Supabase stack running; creates a throwaway test user there, no Google account needed |
 | `VISUAL_OUT=<folder> npx playwright test e2e/visual` | Full-page screenshots at the Figma frame widths, 768 and 375 |
 
 ## Routes
 
 - `/login` — public; signed-in visitors are sent to `/`.
-- `/` and `/awards` — require sign-in (`src/proxy.ts`). `/awards#<slug>` opens on that award.
+- `/` and `/awards` — require sign-in (`src/proxy.ts`, and again in each page). `/awards#<slug>` opens on that award.
+- `/auth/callback` — where Supabase returns after Google sign-in.
 
-Text lives in `messages/vi.json` and `messages/en.json` (same keys, checked by a unit test). The English text is machine-translated and needs review before release.
+Interface text lives in `messages/vi.json` and `messages/en.json` (same keys, checked by a unit test). Award details, the event time and the venue come from Supabase (`backend/supabase/seed.sql`). The English text is machine-translated and needs review before release.

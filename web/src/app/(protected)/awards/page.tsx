@@ -3,27 +3,27 @@ import { getTranslations } from "next-intl/server";
 import { AwardNav } from "@/components/awards/award-nav";
 import { KudosBlock } from "@/components/layout/kudos-block";
 import { Icon } from "@/components/ui/icon";
-import { requireSession } from "@/auth";
-import { AWARDS } from "@/content/awards";
+import type { AwardView } from "@/lib/award-content";
+import { getAwards } from "@/server/content";
 
 const LABEL = "text-2xl leading-8 font-bold text-gold";
 const AMOUNT = "text-4xl leading-[44px] font-bold";
 const NOTE = "text-sm leading-5 font-bold tracking-[0.1px]";
 
 export default async function AwardsPage() {
-  await requireSession();
+  const awards = await getAwards();
   const t = await getTranslations("awards");
 
-  const prize = (slug: string, key: "value1" | "value2") => (
+  const prize = ({ amount, note }: AwardView["prizes"][number]) => (
     <div className="flex flex-col gap-4">
       <div className="flex items-center gap-4">
         <Icon src="/assets/awards/icon-license.svg" />
         <p className={LABEL}>{t("valueLabel")}</p>
       </div>
       <p data-testid="award-value" className={AMOUNT}>
-        {t(`items.${slug}.${key}Amount`)}
+        {amount}
       </p>
-      {t.has(`items.${slug}.${key}Note`) ? <p className={NOTE}>{t(`items.${slug}.${key}Note`)}</p> : null}
+      {note ? <p className={NOTE}>{note}</p> : null}
     </div>
   );
 
@@ -55,12 +55,12 @@ export default async function AwardsPage() {
           <aside className="sticky top-32 z-20 -mx-6 self-start bg-ink/95 px-6 max-lg:w-screen lg:top-[104px] lg:mx-0 lg:w-[178px] lg:shrink-0 lg:bg-transparent lg:px-0">
             <AwardNav
               label={t("categoryNav")}
-              items={AWARDS.map((award) => ({ slug: award.slug, label: t(`items.${award.slug}.navLabel`) }))}
+              items={awards.map((award) => ({ slug: award.slug, label: award.navLabel }))}
             />
           </aside>
 
           <div className="flex w-full max-w-[853px] flex-col gap-20">
-            {AWARDS.map((award, index) => (
+            {awards.map((award, index) => (
               <section
                 key={award.slug}
                 id={award.slug}
@@ -78,10 +78,10 @@ export default async function AwardsPage() {
                   <div className="flex flex-col gap-6">
                     <div className="flex items-center gap-4">
                       <Icon src="/assets/awards/icon-target.svg" />
-                      <h2 className={LABEL}>{t(`items.${award.slug}.name`)}</h2>
+                      <h2 className={LABEL}>{award.name}</h2>
                     </div>
                     <p className="text-base leading-6 font-bold tracking-[0.5px] whitespace-pre-line sm:text-justify">
-                      {t(`items.${award.slug}.description`)}
+                      {award.description}
                     </p>
                   </div>
                   <hr className="border-line" />
@@ -90,22 +90,22 @@ export default async function AwardsPage() {
                     <p className={LABEL}>{t("quantityLabel")}</p>
                     <p className="flex items-center gap-2">
                       <span data-testid="award-quantity" className={AMOUNT}>
-                        {t(`items.${award.slug}.quantity`)}
+                        {award.quantity}
                       </span>
                       <span data-testid="award-unit" className={`${NOTE} w-[60px]`}>
-                        {t(`items.${award.slug}.unit`)}
+                        {award.unit}
                       </span>
                     </p>
                   </div>
                   <hr className="border-line" />
-                  {prize(award.slug, "value1")}
-                  {award.valueCount === 2 ? (
+                  {prize(award.prizes[0])}
+                  {award.prizes[1] ? (
                     <>
                       <div className="flex items-center gap-2">
                         <p className={`${NOTE} text-line`}>{t("or")}</p>
                         <hr className="flex-1 border-line" />
                       </div>
-                      {prize(award.slug, "value2")}
+                      {prize(award.prizes[1])}
                     </>
                   ) : null}
                 </div>
