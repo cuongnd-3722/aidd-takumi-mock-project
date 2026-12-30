@@ -17,6 +17,14 @@ export function SiteFooter({ variant }: { variant: "login" | "app" }) {
     <p className="font-alt text-base leading-6 font-bold">{t("copyright")}</p>
   );
 
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    return (
+      <footer className="flex min-h-[91px] items-center justify-center bg-[#999] px-6 py-8 text-center text-ink">
+        {copyright}
+      </footer>
+    );
+  }
+
   if (variant === "login") {
     return (
       <footer className="relative z-10 flex min-h-[91px] items-center justify-center border-t border-line px-6 py-8 text-center">

@@ -17,7 +17,7 @@ export default async function ProtectedLayout({ children }: LayoutProps<"/">) {
       <KudosUiProvider hashtags={hashtags}>
         <NoticesProvider initialUnread={unread}>
           <SkipLink />
-          <SiteHeader variant="app" account={{ name: profile.full_name, avatarUrl: profile.avatar_url }} />
+          <SiteHeader variant="app" account={{ name: profile.full_name, avatarUrl: profile.avatar_url, isAdmin: profile.role === "admin" }} />
           {children}
           <SiteFooter variant="app" />
         </NoticesProvider>

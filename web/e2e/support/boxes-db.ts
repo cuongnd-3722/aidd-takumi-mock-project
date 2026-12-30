@@ -100,6 +100,14 @@ export function boxesDb() {
     return box.badges.slug;
   };
 
+  const clearCampaigns = async (prefix: string) => {
+    must(await db.from("campaigns").delete().like("name", `${prefix}%`));
+  };
+
+  const setRole = async (userId: string, role: "user" | "admin") => {
+    must(await db.from("profiles").update({ role }).eq("id", userId));
+  };
+
   const gifts = async (ownerId: string): Promise<number> =>
     (
       must(
@@ -107,5 +115,5 @@ export function boxesDb() {
       ) as unknown[]
     ).length;
 
-  return { give, giveBox, giveOpened, reset, nextBadge, owned, gifts, ALL };
+  return { clearCampaigns, setRole, give, giveBox, giveOpened, reset, nextBadge, owned, gifts, ALL };
 }

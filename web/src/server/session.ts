@@ -1,4 +1,5 @@
 import { forbidden, redirect } from "next/navigation";
+import { cache } from "react";
 import { createSupabaseServerClient } from "./supabase";
 
 export type Profile = {
@@ -19,14 +20,14 @@ export async function requireSession() {
   return supabase;
 }
 
-export async function getCurrentProfile(): Promise<Profile> {
+export const getCurrentProfile = cache(async (): Promise<Profile> => {
   const supabase = await requireSession();
   const { data, error } = await supabase.rpc("my_profile").single();
   if (error) {
     throw new Error(`Could not load the signed-in profile: ${error.message}`);
   }
   return data as Profile;
-}
+});
 
 export async function requireAdmin(): Promise<Profile> {
   const profile = await getCurrentProfile();

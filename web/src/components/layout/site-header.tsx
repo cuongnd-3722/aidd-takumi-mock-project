@@ -21,14 +21,23 @@ export function SiteHeader(props: SiteHeaderProps) {
   const t = useTranslations("common");
   const pathname = usePathname();
   const isApp = variant === "app";
-  const links = [
-    { href: "/", label: t("nav.about") },
-    { href: "/awards", label: t("nav.awards") },
-    { href: "/kudos", label: t("nav.kudos") },
-  ];
+  const isAdmin = isApp && (pathname === "/admin" || pathname.startsWith("/admin/"));
+  const links = isAdmin
+    ? [
+        { href: "/admin", label: t("admin.overview") },
+        { href: "/admin/review", label: t("admin.review") },
+        { href: "/admin/users", label: t("admin.users") },
+        { href: "/admin/settings", label: t("admin.settings") },
+      ]
+    : [
+        { href: "/", label: t("nav.about") },
+        { href: "/awards", label: t("nav.awards") },
+        { href: "/kudos", label: t("nav.kudos") },
+      ];
+  const navLabel = isAdmin ? t("admin.nav") : t("a11y.mainNav");
   const isActive = (href: string) =>
-    href === "/"
-      ? pathname === "/"
+    href === "/" || href === "/admin"
+      ? pathname === href
       : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
@@ -42,12 +51,18 @@ export function SiteHeader(props: SiteHeaderProps) {
             >
               <Logo alt={t("a11y.logo")} width={52} height={48} />
             </Link>
-          ) : (
+          ) : null}
+          {isAdmin ? (
+            <span className="-ml-3 hidden border-l border-white/60 pl-2 text-base leading-6 font-medium text-gold sm:inline lg:-ml-12">
+              {t("admin.label")}
+            </span>
+          ) : null}
+          {isApp ? null : (
             <Logo alt={t("a11y.logo")} width={52} height={48} />
           )}
           {isApp ? (
             <nav
-              aria-label={t("a11y.mainNav")}
+              aria-label={navLabel}
               className="hidden items-center gap-6 lg:flex"
             >
               {links.map((link) => {
@@ -78,7 +93,7 @@ export function SiteHeader(props: SiteHeaderProps) {
       </div>
       {isApp ? (
         <nav
-          aria-label={t("a11y.mainNav")}
+          aria-label={navLabel}
           className="flex h-12 items-center justify-between overflow-x-auto bg-[#101417] px-3 sm:justify-center sm:gap-6 lg:hidden"
         >
           {links.map((link) => {

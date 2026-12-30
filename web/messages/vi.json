@@ -10,7 +10,8 @@
     },
     "account": {
       "profile": "Profile",
-      "logout": "Logout"
+      "logout": "Logout",
+      "dashboard": "Dashboard"
     },
     "language": {
       "vi": "VN",
@@ -32,6 +33,14 @@
       "notFoundTitle": "NOT FOUND",
       "forbiddenTitle": "Access Denied",
       "body": "The resource you’re looking for doesn’t exist\nor has been removed."
+    },
+    "admin": {
+      "label": "ADMIN",
+      "nav": "Admin",
+      "overview": "Overview",
+      "review": "Review content",
+      "users": "User",
+      "settings": "Settings"
     }
   },
   "login": {
@@ -323,5 +332,105 @@
         "year": "{count} năm trước"
       }
     }
+  },
+  "admin": {
+    "export": "Export",
+    "apply": "Apply",
+    "cancel": "Cancel",
+    "actions": "Actions",
+    "search": "Search",
+    "empty": "No data",
+    "failed": "Could not save the change. Please try again.",
+    "startDate": "Start date",
+    "endDate": "End date",
+    "pagination": "Pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page",
+    "overview": {
+      "title": "Overview",
+      "no": "No",
+      "unit": "Unit",
+      "members": "Total member",
+      "sent": "Total sent kudos",
+      "received": "Total received kudos",
+      "active": "Total user have at least one kudos",
+      "boxes": "Total received secret box"
+    },
+    "review": {
+      "title": "Review content",
+      "id": "ID",
+      "sender": "Sender",
+      "receiver": "Receiver",
+      "content": "Content",
+      "hashtag": "Hashtag",
+      "heart": "Heart",
+      "status": "Status",
+      "sentAt": "Sent at",
+      "nickname": "Anonymous name",
+      "public": "Public",
+      "spam": "Spam",
+      "markSpam": "Mark Spam",
+      "unSpam": "Un Spam",
+      "confirmSpam": "Mark this kudo as spam? It will be hidden from the board.",
+      "confirmUnSpam": "Restore this kudo? It will be shown on the board again.",
+      "anonymousAs": "Sent anonymously as {nickname}",
+      "senderHint": "Chọn Sender",
+      "receiverHint": "Chọn Receiver",
+      "statusHint": "Chọn Status",
+      "searchHint": "Search by content",
+      "kudoTitle": "Title"
+    },
+    "users": {
+      "title": "User",
+      "id": "ID",
+      "user": "User",
+      "email": "Email",
+      "unit": "Unit",
+      "sent": "∑ sent Kudos",
+      "received": "∑ Received Kudos",
+      "hearts": "Total Heart",
+      "level": "Level",
+      "badges": "Number of Badges",
+      "sixBadges": "Time to get 6 Badges",
+      "lastLogin": "Last Logged in",
+      "role": "Role",
+      "admin": "Admin",
+      "makeAdmin": "Make Admin",
+      "makeUser": "Make User",
+      "unitHint": "Chọn phòng ban",
+      "levelHint": "Chọn Level",
+      "roleHint": "Chọn Role",
+      "searchHint": "Search"
+    },
+    "settings": {
+      "title": "Setting",
+      "id": "ID",
+      "name": "Campaign Name",
+      "time": "Time",
+      "add": "Add Campaign",
+      "save": "Save Campaign",
+      "edit": "Edit",
+      "editTitle": "Edit Campaign",
+      "delete": "Delete",
+      "deleteTitle": "Delete Campaign",
+      "confirmDelete": "Bạn có chắc chắn muốn xoá campaign {name}",
+      "start": "Start Date",
+      "end": "End Date",
+      "ended": "Ended",
+      "timezone": "Times are in Vietnam time (GMT+7). Hearts given during a campaign count double.",
+      "errors": {
+        "name": "Campaign Name is required, up to 100 characters.",
+        "missing": "Start Date and End Date are required.",
+        "range": "End Date must be after Start Date.",
+        "overlap": "This time overlaps another campaign.",
+        "past": "A finished campaign cannot be changed.",
+        "unknown": "Could not save the campaign. Please try again.",
+        "ended": "End Date must be in the future.",
+        "started": "A running campaign keeps its Start Date."
+      },
+      "nameColumn": "Name"
+    },
+    "labelFor": "{label}: {name}"
   }
 }

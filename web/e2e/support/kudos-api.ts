@@ -163,6 +163,7 @@ export function kudosApi(request: APIRequestContext) {
     profile,
     profileId,
     heart,
+    call,
     openBox,
     notifications,
     openBoxOnlyIf,

@@ -10,7 +10,7 @@ import { useMenu } from "@/hooks/use-menu";
 const ITEM =
   "flex h-14 w-full cursor-pointer items-center justify-between gap-1 rounded px-4 text-base leading-6 font-bold tracking-[0.15px] hover:bg-gold/10 hover:text-glow focus-visible:outline-2 focus-visible:outline-gold";
 
-export type Account = { name: string; avatarUrl: string | null };
+export type Account = { name: string; avatarUrl: string | null; isAdmin: boolean };
 
 export function AccountMenu({ account }: { account: Account }) {
   const t = useTranslations("common");
@@ -44,6 +44,12 @@ export function AccountMenu({ account }: { account: Account }) {
             {t("account.profile")}
             <Icon src="/assets/shared/icon-user.svg" />
           </Link>
+          {account.isAdmin ? (
+            <Link href="/admin" role="menuitem" className={ITEM} onClick={close}>
+              {t("account.dashboard")}
+              <Icon src="/assets/shared/icon-chevron-right.svg" />
+            </Link>
+          ) : null}
           <form action={logout}>
             <button type="submit" role="menuitem" className={ITEM}>
               {t("account.logout")}

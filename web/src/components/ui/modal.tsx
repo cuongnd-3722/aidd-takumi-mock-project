@@ -18,6 +18,7 @@ type ModalProps = {
   variant?: "center" | "side";
   tone?: "dark" | "light";
   hideClose?: boolean;
+  compact?: boolean;
   labelledBy?: string;
   children: ReactNode;
 };
@@ -45,6 +46,7 @@ export function Modal({
   variant = "center",
   tone = "dark",
   hideClose = false,
+  compact = false,
   labelledBy,
   children,
 }: ModalProps) {
@@ -102,13 +104,13 @@ export function Modal({
           onClose();
         }
       }}
-      className={`${SHAPE[variant]} ${TONE[tone]} flex-col overflow-hidden backdrop:bg-ink/80 open:flex`}
+      className={`${SHAPE[variant]} ${compact ? "max-w-[560px] border-0" : ""} ${TONE[tone]} flex-col overflow-hidden backdrop:bg-ink/80 open:flex`}
     >
       {labelledBy ? null : (
         <header className="flex items-start justify-between gap-4 px-6 pt-6 sm:px-10 sm:pt-10">
           <h2
             id={titleId}
-            className={`${TITLE[variant]} font-bold ${tone === "light" ? "text-ink" : "text-gold"} ${hideClose && variant === "center" ? "w-full text-center" : ""}`}
+            className={`${compact ? "text-2xl leading-8 font-normal text-white" : `${TITLE[variant]} font-bold ${tone === "light" ? "text-ink" : "text-gold"}`} ${hideClose && variant === "center" ? "w-full text-center" : ""}`}
           >
             {title}
           </h2>
