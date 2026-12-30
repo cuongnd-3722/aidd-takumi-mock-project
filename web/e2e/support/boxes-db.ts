@@ -100,6 +100,10 @@ export function boxesDb() {
     return box.badges.slug;
   };
 
+  const setOpensAt = async (opensAt: string | null) => {
+    must(await db.from("event_settings").update({ opens_at: opensAt }).eq("id", true));
+  };
+
   const clearCampaigns = async (prefix: string) => {
     must(await db.from("campaigns").delete().like("name", `${prefix}%`));
   };
@@ -115,5 +119,5 @@ export function boxesDb() {
       ) as unknown[]
     ).length;
 
-  return { clearCampaigns, setRole, give, giveBox, giveOpened, reset, nextBadge, owned, gifts, ALL };
+  return { setOpensAt, clearCampaigns, setRole, give, giveBox, giveOpened, reset, nextBadge, owned, gifts, ALL };
 }

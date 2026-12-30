@@ -6,7 +6,6 @@ import { useId, useRef, useState, useTransition, type ReactNode } from "react";
 import { removeKudoImageAction, sendKudoAction, updateKudoAction, type PersonOption } from "@/app/(protected)/kudos/actions";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
-import { useComingSoon } from "@/hooks/use-coming-soon";
 import { useToast } from "@/hooks/use-toast";
 import { alertFor, invalidFields, type SendError } from "@/lib/kudo-form";
 import { removedPaths, sameMembers } from "@/lib/profile";
@@ -53,7 +52,6 @@ export function WriteKudoModal({ open, onClose, hashtags, initialRecipient, edit
   const t = useTranslations("kudos.write");
   const router = useRouter();
   const toast = useToast();
-  const comingSoon = useComingSoon();
   const ids = { recipient: useId(), title: useId(), hashtag: useId(), image: useId(), nickname: useId(), alert: useId() };
   const discarded = useRef(false);
 
@@ -201,7 +199,6 @@ export function WriteKudoModal({ open, onClose, hashtags, initialRecipient, edit
           onChange={setBody}
           invalid={bad("body")}
           describedBy={ids.alert}
-          onStandards={comingSoon.show}
           labels={{
             message: t("message"),
             placeholder: t("messagePlaceholder"),

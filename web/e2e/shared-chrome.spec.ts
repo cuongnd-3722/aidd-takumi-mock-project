@@ -31,20 +31,48 @@ test("header shows the three destinations and marks the current page", async ({
   await expect(page).toHaveURL(/\/$/);
 });
 
-test("destinations without a screen show a notice that disappears after 3 seconds", async ({
+test("the footer opens the community standards page, in either language", async ({
   page,
 }) => {
   await page.goto("/");
-  const notice = page.getByRole("status");
-  await expect(notice).toBeHidden();
-
   await page
     .getByRole("contentinfo")
-    .getByRole("button", { name: "Tiêu chuẩn chung" })
+    .getByRole("link", { name: "Tiêu chuẩn chung" })
     .click();
-  await expect(notice).toHaveText("Sắp ra mắt");
-  await expect(page).toHaveURL(/\/$/);
-  await expect(notice).toBeHidden({ timeout: 4500 });
+  await expect(page).toHaveURL(/\/standards$/);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Tiêu chuẩn chung" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Tiêu chuẩn cộng đồng" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Tiêu chuẩn bảo mật" }),
+  ).toBeVisible();
+  await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(12);
+  await expect(
+    page
+      .getByRole("contentinfo")
+      .getByRole("link", { name: "Tiêu chuẩn chung" }),
+  ).toHaveAttribute("aria-current", "page");
+  await expect(page.getByTestId("toast")).toBeEmpty();
+  for (const width of [768, 375]) {
+    await page.setViewportSize({ width, height: 812 });
+    await expectNoSidewaysOverflow(page);
+  }
+});
+
+test("the Write Kudo toolbar links to the standards in a new tab, so the draft is kept", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Mở menu thao tác nhanh" }).click();
+  await page.getByRole("button", { name: "Viết KUDOS" }).click();
+  const link = page
+    .getByRole("dialog")
+    .getByRole("link", { name: "Tiêu chuẩn cộng đồng" });
+  await expect(link).toHaveAttribute("href", "/standards");
+  await expect(link).toHaveAttribute("target", "_blank");
 });
 
 test("language menu switches the whole page to English and remembers it", async ({
@@ -121,8 +149,19 @@ test("footer repeats the navigation and shows the copyright", async ({
     nav.getByRole("link", { name: "Awards Information" }),
   ).toHaveAttribute("aria-current", "page");
 
-  await nav.getByRole("button", { name: "Tiêu chuẩn chung" }).click();
-  await expect(page.getByRole("status")).toHaveText("Sắp ra mắt");
+  await expect(
+    nav.getByRole("link", { name: "Tiêu chuẩn chung" }),
+  ).toHaveAttribute("href", "/standards");
+  const tops = await nav
+    .getByRole("link")
+    .evaluateAll((links) =>
+      links.map((link) => Math.round(link.getBoundingClientRect().top)),
+    );
+  expect(new Set(tops).size).toBe(1);
+  const copyright = footer.getByText("Bản quyền thuộc về Sun* © 2025");
+  expect((await copyright.boundingBox())!.height).toBeLessThanOrEqual(30);
+  await expect(footer.getByRole("img")).toHaveCount(0);
+  await expect(footer.locator("img")).toBeVisible();
 
   await nav.getByRole("link", { name: "About SAA 2025" }).click();
   await expect(page).toHaveURL(/\/$/);

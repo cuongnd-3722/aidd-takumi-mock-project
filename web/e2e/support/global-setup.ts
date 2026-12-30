@@ -29,6 +29,11 @@ export default async function globalSetup(): Promise<void> {
   const { secretKey } = readLocalStatus();
   const admin = createClient(url, secretKey, { auth: { persistSession: false, autoRefreshToken: false } });
 
+  const { error: lockError } = await admin.from("event_settings").update({ opens_at: null }).eq("id", true);
+  if (lockError) {
+    throw new Error(`Could not clear the prelaunch lock: ${lockError.message}`);
+  }
+
   const { data: existing, error: listError } = await admin.auth.admin.listUsers({ perPage: 1000 });
   if (listError) {
     throw new Error(`Could not reach local Supabase Auth: ${listError.message}`);

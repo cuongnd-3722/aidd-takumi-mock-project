@@ -114,7 +114,7 @@ export default async function AwardsPage() {
           </div>
         </div>
 
-        <KudosBlock className="mt-[120px] max-w-[1152px]" />
+        <KudosBlock className="mt-20 max-w-[1152px]" />
       </div>
     </main>
   );

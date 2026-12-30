@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useComingSoon } from "@/hooks/use-coming-soon";
 import { Logo } from "./logo";
 
 const ITEM =
@@ -12,9 +11,10 @@ const ITEM =
 export function SiteFooter({ variant }: { variant: "login" | "app" }) {
   const t = useTranslations("common");
   const pathname = usePathname();
-  const { show } = useComingSoon();
   const copyright = (
-    <p className="font-alt text-base leading-6 font-bold">{t("copyright")}</p>
+    <p className="font-alt text-base leading-6 font-bold xl:whitespace-nowrap">
+      {t("copyright")}
+    </p>
   );
 
   if (pathname === "/admin" || pathname.startsWith("/admin/")) {
@@ -37,16 +37,17 @@ export function SiteFooter({ variant }: { variant: "login" | "app" }) {
     { href: "/", label: t("nav.about") },
     { href: "/awards", label: t("nav.awards") },
     { href: "/kudos", label: t("nav.kudos") },
+    { href: "/standards", label: t("nav.standards") },
   ];
 
   return (
     <footer className="border-t border-line">
       <div className="mx-auto flex w-full max-w-[1512px] flex-col items-center gap-6 px-6 py-10 xl:flex-row xl:justify-between xl:px-[90px]">
-        <div className="flex flex-col items-center gap-6 xl:flex-row xl:gap-20">
+        <div className="flex flex-col items-center gap-6 xl:flex-row xl:gap-12">
           <Logo alt="" width={69} height={64} />
           <nav
             aria-label={t("a11y.footerNav")}
-            className="flex flex-wrap items-center justify-center gap-x-12 gap-y-2"
+            className="flex flex-wrap items-center justify-center gap-x-12 gap-y-2 xl:flex-nowrap xl:gap-x-6"
           >
             {links.map((link) => {
               const active =
@@ -64,9 +65,6 @@ export function SiteFooter({ variant }: { variant: "login" | "app" }) {
                 </Link>
               );
             })}
-            <button type="button" onClick={show} className={ITEM}>
-              {t("nav.standards")}
-            </button>
           </nav>
         </div>
         {copyright}

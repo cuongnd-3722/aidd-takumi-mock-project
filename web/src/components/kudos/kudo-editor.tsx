@@ -87,11 +87,10 @@ type KudoEditorProps = {
   invalid: boolean;
   describedBy?: string;
   labels: EditorLabels;
-  onStandards(): void;
   initialHtml?: string;
 };
 
-export function KudoEditor({ onChange, invalid, describedBy, labels, onStandards, initialHtml }: KudoEditorProps) {
+export function KudoEditor({ onChange, invalid, describedBy, labels, initialHtml }: KudoEditorProps) {
   const mentionListId = useId();
   const [mention, setMention] = useState<MentionState | null>(null);
   const [mentionIndex, setMentionIndex] = useState(0);
@@ -290,13 +289,9 @@ export function KudoEditor({ onChange, invalid, describedBy, labels, onStandards
         {tool(labels.orderedList, active?.orderedList, () => editor?.chain().focus().toggleOrderedList().run(), <ListIcon />, "-ml-px")}
         {tool(labels.link, active?.link, openLink, <LinkIcon />, "-ml-px")}
         {tool(labels.quote, active?.blockquote, () => editor?.chain().focus().toggleBlockquote().run(), <QuoteIcon />, "-ml-px rounded-tr-lg sm:rounded-none")}
-        <button
-          type="button"
-          onClick={onStandards}
-          className="-mt-px flex h-10 min-w-0 basis-full cursor-pointer items-center justify-center border sm:mt-0 sm:-ml-px sm:flex-1 sm:basis-auto sm:rounded-tr-lg border-gold-line px-4 text-base leading-6 font-bold tracking-[0.15px] whitespace-nowrap text-[#e46060] underline hover:bg-[#e0d8bd]/60 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-ink"
-        >
+        <a href="/standards" target="_blank" rel="noopener" className="-mt-px flex h-10 min-w-0 basis-full cursor-pointer items-center justify-center border sm:mt-0 sm:-ml-px sm:flex-1 sm:basis-auto sm:rounded-tr-lg border-gold-line px-4 text-base leading-6 font-bold tracking-[0.15px] whitespace-nowrap text-[#e46060] underline hover:bg-[#e0d8bd]/60 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-ink">
           {labels.standards}
-        </button>
+        </a>
       </div>
       <div
         className={`-mt-px rounded-b-lg border bg-white px-6 py-4 text-base leading-6 font-bold tracking-[0.15px] focus-within:outline-2 focus-within:outline-gold-line ${invalid ? "border-danger" : "border-gold-line"}`}

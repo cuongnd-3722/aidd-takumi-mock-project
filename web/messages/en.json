@@ -1,6 +1,5 @@
 {
   "common": {
-    "comingSoon": "Coming soon",
     "copyright": "Copyright belongs to Sun* © 2025",
     "nav": {
       "about": "About SAA 2025",
@@ -78,7 +77,8 @@
       "rules": "Rules",
       "writeKudos": "Write KUDOS",
       "close": "Close"
-    }
+    },
+    "prelaunch": "Event starts in"
   },
   "awards": {
     "keyVisualAlt": "Keyvisual Sun* Annual Award 2025",
@@ -432,5 +432,40 @@
       "nameColumn": "Name"
     },
     "labelFor": "{label}: {name}"
+  },
+  "standards": {
+    "title": "General standards",
+    "community": {
+      "title": "Community standards",
+      "intro": "The Community Standards exist to keep Sun* Kudos a civil, safe and positive place for everyone who takes part in recognising and thanking each other.",
+      "rule": "Content that meets any of the criteria below is labelled Spam and hidden by the system.",
+      "violations": {
+        "1": "Uses vulgar or profane language, or insults or defames someone.",
+        "2": "Mentions politics, religion or gender discrimination.",
+        "3": "Contains specific figures (revenue, contracts, KPIs, customers, project codes, account numbers…).",
+        "4": "Names partners, customers or outside organisations.",
+        "5": "Contains personal information (email, phone number, address, family details).",
+        "6": "Repeats 3 or more messages with similar content in a short time.",
+        "7": "Is too short (under 30 characters) and has no context (“Thanks a lot”, “Thanks”, “Good job!”).",
+        "8": "Is sent to too many people or groups in a short time (under 3 seconds per message).",
+        "9": "Is spam text (only characters such as \".\", \",\", \"...\", or nothing meaningful).",
+        "10": "Gets an unusual spike of hearts (compared with average user behaviour)."
+      }
+    },
+    "security": {
+      "title": "Security standards",
+      "intro": "Sunners are committed to protecting information. Every member is responsible for keeping what is shared in the system confidential.",
+      "points": {
+        "information": {
+          "term": "Information security",
+          "text": "Everything Sunners share is kept confidential in the system."
+        },
+        "scope": {
+          "term": "Sharing scope",
+          "text": "All people and project information in the system is confidential. Please share it inside Sun* only."
+        }
+      }
+    },
+    "contact": "Support: for any question, please contact the SAA organisers on Slack."
   }
 }

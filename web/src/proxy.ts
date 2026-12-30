@@ -28,11 +28,26 @@ export async function proxy(request: NextRequest) {
   });
 
   const { data } = await supabase.auth.getClaims();
-  const decision = decideRoute(request.nextUrl.pathname, Boolean(data?.claims));
+  const isAuthenticated = Boolean(data?.claims);
+  let isLocked = false;
+  if (isAuthenticated) {
+    const gate = await supabase.rpc("event_locked");
+    if (gate.error) {
+      console.error("event_locked failed:", gate.error.message);
+    }
+    isLocked = gate.data === true;
+  }
+  const decision = decideRoute(
+    request.nextUrl.pathname,
+    isAuthenticated,
+    isLocked,
+  );
   if (decision.action === "allow") {
     return response;
   }
-  const redirectResponse = NextResponse.redirect(new URL(decision.to, request.nextUrl.origin));
+  const redirectResponse = NextResponse.redirect(
+    new URL(decision.to, request.nextUrl.origin),
+  );
   for (const cookie of response.cookies.getAll()) {
     redirectResponse.cookies.set(cookie);
   }

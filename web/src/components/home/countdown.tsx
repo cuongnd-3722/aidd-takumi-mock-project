@@ -25,13 +25,47 @@ const SEGMENT_PATHS: Record<string, string> = {
   g: "M9.5 31.5 12 29h16l2.5 2.5L28 34H12z",
 };
 
-function Digit({ value }: { value: string }) {
+const SIZE = {
+  md: {
+    box: "h-[62px] w-[38px] sm:h-[82px] sm:w-[51px]",
+    glyph: "h-[46px] w-[29px] sm:h-[63px] sm:w-10",
+    digits: "gap-2.5 sm:gap-3.5",
+    units: "gap-4 sm:gap-10",
+    label: "text-lg leading-8 sm:text-2xl",
+    title: "text-2xl leading-8",
+    root: "gap-4",
+  },
+  lg: {
+    box: "h-[70px] w-11 sm:h-[98px] sm:w-[61px] lg:h-[123px] lg:w-[77px]",
+    glyph: "h-[52px] w-[33px] sm:h-[74px] sm:w-[47px] lg:h-[94px] lg:w-[60px]",
+    digits: "gap-2 sm:gap-4 lg:gap-[21px]",
+    units: "gap-4 sm:gap-10 lg:gap-[60px]",
+    label:
+      "text-base leading-6 sm:text-2xl sm:leading-8 lg:text-4xl lg:leading-[48px]",
+    title: "text-2xl leading-8 sm:text-4xl sm:leading-[48px]",
+    root: "items-center gap-6",
+  },
+};
+
+type Size = keyof typeof SIZE;
+
+function Digit({ value, size }: { value: string; size: Size }) {
   const lit = SEGMENTS[value] ?? "";
   return (
-    <span className="flex h-[62px] w-[38px] items-center sm:h-[82px] sm:w-[51px] justify-center rounded-lg border border-gold/30 bg-linear-to-b from-white/30 to-white/10 backdrop-blur-lg">
-      <svg aria-hidden="true" viewBox="0 0 40 63" className="h-[46px] w-[29px] fill-white sm:h-[63px] sm:w-10">
+    <span
+      className={`flex ${SIZE[size].box} items-center justify-center rounded-lg border border-gold/30 bg-linear-to-b from-white/30 to-white/10 backdrop-blur-lg`}
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 40 63"
+        className={`${SIZE[size].glyph} fill-white`}
+      >
         {Object.entries(SEGMENT_PATHS).map(([segment, d]) => (
-          <path key={segment} d={d} opacity={lit.includes(segment) ? 1 : 0.08} />
+          <path
+            key={segment}
+            d={d}
+            opacity={lit.includes(segment) ? 1 : 0.08}
+          />
         ))}
       </svg>
     </span>
@@ -42,9 +76,19 @@ type CountdownProps = {
   targetIso?: string;
   initialNowMs: number;
   labels: { comingSoon: string; days: string; hours: string; minutes: string };
+  size?: Size;
+  heading?: boolean;
 };
 
-export function Countdown({ targetIso, initialNowMs, labels }: CountdownProps) {
+export function Countdown({
+  targetIso,
+  initialNowMs,
+  labels,
+  size = "md",
+  heading = false,
+}: CountdownProps) {
+  const Title = heading ? "h1" : "p";
+  const look = SIZE[size];
   const countdown = useCountdown(targetIso, initialNowMs);
   const units = [
     { key: "days", value: countdown.days, label: labels.days },
@@ -53,20 +97,22 @@ export function Countdown({ targetIso, initialNowMs, labels }: CountdownProps) {
   ];
 
   return (
-    <div className="flex flex-col gap-4">
-      {countdown.isPast ? null : <p className="text-2xl leading-8 font-bold">{labels.comingSoon}</p>}
-      <div className="flex gap-4 sm:gap-10">
+    <div className={`flex flex-col ${look.root}`}>
+      {countdown.isPast && !heading ? null : (
+        <Title className={`${look.title} font-bold`}>{labels.comingSoon}</Title>
+      )}
+      <div className={`flex ${look.units}`}>
         {units.map((unit) => (
           <div key={unit.key} className="flex flex-col gap-3.5">
-            <div className="flex gap-2.5 sm:gap-3.5">
+            <div className={`flex ${look.digits}`}>
               <span data-testid={`countdown-${unit.key}`} className="sr-only">
                 {unit.value}
               </span>
               {unit.value.split("").map((digit, index) => (
-                <Digit key={index} value={digit} />
+                <Digit key={index} value={digit} size={size} />
               ))}
             </div>
-            <p className="text-lg leading-8 font-bold sm:text-2xl">{unit.label}</p>
+            <p className={`${look.label} font-bold`}>{unit.label}</p>
           </div>
         ))}
       </div>
